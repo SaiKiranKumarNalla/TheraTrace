@@ -73,5 +73,5 @@ def md(df):
 open("docs/decision_margin.md", "w").write(
     "# Decision margin: segmentation errors matter near thresholds\n\n"
     "Margin measured on the expert labels (definitions in `scripts/evaluation/decision_margin.py`; near/far cut-offs chosen after "
-    "seeing the data, so this analysis is exploratory). Flips = model decision differs from the expert-label decision.\n\n"
+    "seeing the data, so this analysis is exploratory). Flips = model decision differs from the expert-label decision. This file only defines the near/far strata; its flip counts use rules v2.0 targets. The paper reports near/far agreement on rules v2.1 from docs/paper_metrics.md.\n\n"
     + md(s) + "\n" + txt + "\n")
