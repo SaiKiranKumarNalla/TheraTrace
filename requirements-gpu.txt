@@ -1,0 +1,10 @@
+# GPU stages only (segment, review-local). Install on top of requirements.txt on a CUDA machine or Colab GPU runtime.
+-r requirements.txt
+# Stage 1: LesionTracer (autoPET III winner; nnU-Net v2 with the autoPET III trainer)
+git+https://github.com/MIC-DKFZ/autopet-3-submission.git
+# Stage 4 (local backend): MedGemma 2
+transformers>=5.15.0
+accelerate>=1.0
+torchvision
+pillow
+huggingface_hub

@@ -1,0 +1,17 @@
+numpy>=1.24
+nibabel>=5.1
+pandas>=2.0
+pyyaml>=6.0
+requests>=2.31
+remotezip>=0.12
+tqdm>=4.66
+pytest>=8.0
+SimpleITK>=2.3
+# pyradiomics: pip install git+https://github.com/AIM-Harvard/pyradiomics.git  (E8)
+scipy>=1.11
+torch>=2.2
+monai>=1.4  # src/petct/seg.py: SegResNet backbone + transforms/loss (wholeBody_ct_segmentation fine-tune)
+# MedGemma reporter (scripts/pipeline/modal_report.py; installed in the Modal image, optional locally)
+transformers>=5.15.0
+accelerate>=1.0
+modal>=1.0
