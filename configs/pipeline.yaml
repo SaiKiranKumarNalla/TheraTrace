@@ -1,0 +1,46 @@
+# TheraTrace pipeline settings (DEEP-PSMA study). Read by src/petct/config.py (load_config).
+# Every value below equals the setting used for the published results; changing one changes the results.
+# Paths are relative to the repository root (every script is run from there).
+# Units: volumes in mL, distances in mm, PET values in SUVbw (g/mL).
+
+rules_version: "2.1"   # eligibility rules version; the rules themselves are code (src/petct/eligibility.py, RULES_VERSION)
+seed: 42               # default random seed (sampling of the MedGemma pilot arms, bootstrap CIs)
+
+paths:
+  drive_sync: drive_sync                 # local mirror of the derived outputs (git-ignored; no imaging)
+  eval_dir: drive_sync/eval              # per-patient / per-lesion measurement tables (measure, lesions, anatomy stages)
+  cases_dir: drive_sync/cases            # case files, pipeline output, MedGemma inputs and reports (decide, review stages)
+  mips_dir: drive_sync/mips              # 2D projection images (PNG) shown to MedGemma
+  docs_dir: docs                         # result tables written by the evaluate stage
+  # Where the LesionTracer masks <patient>_<tracer>.nii.gz are read from when PETCT_PRED_DIR is not set.
+  # The default is the Google Drive remote (rclone) of the published run; a local folder also works.
+  pred_dir_default: "gdrive:autopet_project/preds/deep_psma"
+
+data:
+  deep_psma_zenodo_record: 15281784      # DEEP-PSMA training set (doi:10.5281/zenodo.15281784), 20 patients per zip
+  lesiontracer_zenodo_record: 14007247   # LesionTracer weights (autoPET III winner)
+  n_patients: 100                        # DEEP-PSMA patients train_0001 ... train_0100
+
+harmonisation:
+  dilate_mm: 7.0                         # model mask widened by 7 mm ...
+  suv_threshold_source: threshold.json   # ... then kept where SUV >= the per-scan "suv_threshold" shipped with DEEP-PSMA
+
+registration:
+  margin_mm: 10                          # main registration tolerance for FDG+/PSMA- volume (PSMA disease widened by 10 mm)
+  margins_sensitivity_mm: [5, 10, 15]    # margins computed for the sensitivity analysis
+
+eligibility:
+  discordant_ml_cut: 1.0                 # FDG+/PSMA- volume (mL) at or above which discordance is declared
+  discordant_ml_cuts_sensitivity: [0.5, 1.0, 5.0]
+  measurable_ml: 0.5                     # smallest "measurable" PSMA lesion (mL, about a 1 cm sphere)
+
+qc:                                      # expert-free quality-control rule (QC 1.1, src/petct/pipeline_qc.py)
+  unexplained_min_ml: 5.0                # unexplained uptake must be at least 5 mL ...
+  unexplained_frac: 0.25                 # ... and at least 25% of the model's segmented volume for that tracer
+  unexplained_normal_widen_mm: 10.0      # normal organs widened 10 mm (spill-over) before looking for unexplained uptake
+  unexplained_model_widen_mm: 5.0        # model outline widened 5 mm (edge effects)
+  seg_failure_missed_pct: 25.0           # evaluation truth: > 25% of expert volume missed = segmentation failure
+
+medgemma:
+  reports_pipeline: drive_sync/cases/reports_pipeline_26b.jsonl   # full reports, prompt 4.0 (review stage output)
+  reports_arms: drive_sync/cases/reports_qcarms_26b.jsonl         # decision arms M1-M3, prompt 4.1 (review stage output)

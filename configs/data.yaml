@@ -1,0 +1,31 @@
+# Phase 1 data configuration. Paths are Colab paths; nothing here points at the Mac.
+source:
+  # ACTIVE: HF mirror (fdat timed out from Mac and Colab, ERRORS.md E5). 1038 lesion-positive
+  # FDG+PSMA studies, files unchanged, CC BY-NC 4.0 -> our releases must also be non-commercial.
+  hf_repo: YongchengYAO/autoPET-III-Lite
+  # FALLBACK: fdat record of the full release (includes lesion-negative studies).
+  # fdat (Univ. Tübingen) record for the merged autoPET III FDG+PSMA NIfTI package (~120 GB).
+  record_api: https://fdat.uni-tuebingen.de/api/records/0zs4c-89f12/files
+  # Filled at runtime by the notebook if left null (largest .zip in the record).
+  zip_url: null
+drive:
+  root: /content/drive/MyDrive/autopet_project
+  raw: /content/drive/MyDrive/autopet_project/raw          # kept for Phase 4 training
+  derived: /content/drive/MyDrive/autopet_project/derived  # QC, manifests, splits, features
+vm:
+  scratch: /content/scratch                                 # ephemeral per-batch workspace
+batch:
+  size: 20            # studies per batch
+  keep_raw: true      # copy raw NIfTI to Drive (5 TB available); false = stream-only
+split:
+  seed: 42
+  fractions: {train: 0.70, val: 0.15, test: 0.15}
+qc:
+  suv_max_plausible: 1000.0  # E11: FDG bladder urine reaches SUV 100-530; only gross unit errors exceed 1000
+  suv_min_plausible: -0.5    # small negatives tolerated from reconstruction
+  spacing_tol_mm: 0.01       # PET/CT/mask spacing must agree within this
+radiomics:
+  binWidth: 0.25                      # SUVbw grey-level bin width for texture features
+  resampledPixelSpacing: [2.0, 2.0, 2.0]  # mm, isotropic resample before texture (IBSI)
+  min_volume_ml: 1.0                  # below this, texture is unstable on tiny VOIs -> {}
+  max_lesions_per_case: 10            # cap on per-lesion radiomics extraction per case
