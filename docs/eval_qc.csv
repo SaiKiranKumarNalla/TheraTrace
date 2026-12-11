@@ -1,0 +1,101 @@
+patient,seg_failures,wrong_decisions,wrong_decisions_rules20,qc_status,qc_reasons,medgemma_psma,medgemma_fdg,V0_review,V0_needs_review,V1_review,V1_needs_review,V2_review,V2_needs_review,V3a_review,V3a_needs_review,V3_review,V3_needs_review,V4_review,V4_needs_review,M1_review,M1_needs_review,M2_review,M2_needs_review,M3_review,M3_needs_review,V3+M3_review,V3+M3_needs_review
+train_0001,,,,REVIEW,PSMA: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,True,False,True,False
+train_0002,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,True,False,False,False,False,False,False,False
+train_0003,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0004,,VISION,VISION,AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,True,True,False,True,False,True,False,True
+train_0005,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,accept,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0006,FDG,,,REVIEW,FDG: no_lesions; FDG: unexplained_uptake; FDG_screen: indeterminate,accept,flag,False,True,True,True,True,True,True,True,True,True,True,True,True,True,False,True,True,True,True,True
+train_0007,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,True,False,False,False,True,False,True,False
+train_0008,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,True,False,False,False,False,False,False,False
+train_0009,,VISION,VISION,AUTO,,accept,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,True,True,True,True
+train_0010,,FDG_screen,FDG_screen,AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0011,"PSMA, FDG",,,REVIEW,PSMA: unexplained_uptake; FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0012,,,,AUTO,,accept,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0013,PSMA,"VISION, FDG_screen","VISION, FDG_screen",REVIEW,PSMA: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,True,True,False,True,True,True,True,True
+train_0014,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,accept,flag,False,True,False,True,False,True,False,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0015,,,,AUTO,,accept,accept,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+train_0016,,,,AUTO,,flag,accept,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0017,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0018,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0019,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0020,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0021,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0022,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,True,False,True,False
+train_0023,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,True,False,False,False,False,False,False,False
+train_0024,,VISION,VISION,REVIEW,PSMA: unexplained_uptake; FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0025,,"TheraP, VISION, FDG_screen","TheraP, VISION, FDG_screen",REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,False,True,True,True
+train_0026,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,True,False,False,False,False,False
+train_0027,FDG,"TheraP, FDG_screen","TheraP, FDG_screen",REVIEW,FDG: unexplained_uptake,accept,accept,False,True,False,True,False,True,True,True,True,True,False,True,True,True,False,True,True,True,True,True
+train_0028,FDG,FDG_screen,FDG_screen,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0029,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0030,,,,AUTO,,flag,flag,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0031,,,,AUTO,,accept,accept,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+train_0032,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0033,,"VISION, FDG_screen","VISION, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0034,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0035,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,True,False,False,False,False,False,False,False
+train_0036,,VISION,VISION,AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0037,,,,AUTO,,flag,flag,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0038,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0039,,,,AUTO,,accept,flag,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0040,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0041,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,True,False,True,False
+train_0042,,,,REVIEW,FDG: unexplained_uptake,accept,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,True,False,True,False
+train_0043,FDG,,,REVIEW,FDG: unexplained_uptake,accept,flag,False,True,False,True,False,True,True,True,True,True,True,True,True,True,False,True,False,True,True,True
+train_0044,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0045,,,,REVIEW,PSMA: unexplained_uptake; FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,False,False,True,False
+train_0046,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0047,FDG,"TheraP, FDG_screen","TheraP, FDG_screen",REVIEW,FDG: unexplained_uptake,accept,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,False,True,True,True
+train_0048,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0049,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0050,FDG,"TheraP, FDG_screen","TheraP, FDG_screen",REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,True,True,False,True,True,True,True,True
+train_0051,,FDG_screen,FDG_screen,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,True,True,False,True,True,True,True,True
+train_0052,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,True,True,False,True,True,True,True,True
+train_0053,FDG,,,REVIEW,FDG: no_lesions; TheraP: indeterminate; FDG_screen: indeterminate,flag,flag,False,True,True,True,True,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0054,,"TheraP, FDG_screen","TheraP, FDG_screen",REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0055,,VISION,VISION,AUTO,,accept,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0056,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,False,False,True,False
+train_0057,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0058,,"TheraP, VISION, FDG_screen","TheraP, VISION, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0059,,,,REVIEW,PSMA: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,True,False,False,False,True,False,True,False
+train_0060,,VISION,VISION,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0061,,,,AUTO,,flag,flag,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,True,False,True,False
+train_0062,,,,AUTO,,accept,flag,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,True,False,True,False
+train_0063,FDG,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0064,,,,AUTO,,accept,accept,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+train_0065,,,,AUTO,,flag,flag,False,False,False,False,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False
+train_0066,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0067,FDG,,,REVIEW,FDG: unexplained_uptake,accept,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0068,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,True,False,False,False,False,False,False,False
+train_0069,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,True,False,True,False
+train_0070,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0071,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,True,True,False,True,False,True,False,True
+train_0072,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0073,,"TheraP, VISION, FDG_screen","TheraP, VISION, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0074,,,,AUTO,,accept,accept,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+train_0075,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,True,True,False,True,True,True,True,True
+train_0076,,VISION,VISION,AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0077,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,True,False,True,False
+train_0078,,,,AUTO,,accept,flag,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0079,FDG,FDG_screen,FDG_screen,AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,True,True,False,True,True,True,True,True
+train_0080,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,False,False,False,False,False,False,True,False
+train_0081,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0082,,"TheraP, FDG_screen","TheraP, FDG_screen",AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0083,"PSMA, FDG",,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0084,,FDG_screen,FDG_screen,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0085,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0086,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,True,False,True,False
+train_0087,,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,True,False,False,False,True,False,True,False
+train_0088,FDG,VISION,VISION,AUTO,,flag,flag,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True,False,True,False,True
+train_0089,,,,AUTO,,flag,accept,False,False,False,False,False,False,False,False,False,False,True,False,False,False,False,False,True,False,True,False
+train_0090,FDG,VISION,VISION,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,False,True,True,True
+train_0091,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0092,FDG,,,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0093,,,,AUTO,,accept,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False
+train_0094,,,,AUTO,,accept,accept,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+train_0095,,FDG_screen,FDG_screen,REVIEW,PSMA: unexplained_uptake,flag,accept,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,False,True,True,True
+train_0096,,VISION,VISION,AUTO,,flag,flag,False,True,False,True,False,True,False,True,False,True,True,True,False,True,True,True,False,True,False,True
+train_0097,,TheraP,TheraP,REVIEW,FDG: unexplained_uptake,flag,flag,False,True,False,True,False,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0098,FDG,,"TheraP, FDG_screen",REVIEW,FDG: no_lesions; FDG: unexplained_uptake; TheraP: indeterminate; FDG_screen: indeterminate,accept,flag,False,True,True,True,True,True,True,True,True,True,True,True,False,True,False,True,True,True,True,True
+train_0099,,,,REVIEW,PSMA: unexplained_uptake; FDG: unexplained_uptake,flag,flag,False,False,False,False,False,False,True,False,True,False,True,False,True,False,False,False,True,False,True,False
+train_0100,,,,AUTO,,flag,flag,False,False,False,False,False,False,True,False,False,False,True,False,False,False,False,False,False,False,False,False

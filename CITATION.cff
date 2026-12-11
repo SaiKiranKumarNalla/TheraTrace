@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TheraTrace: decision-level evaluation of AI segmentation and vision-language review for PSMA radioligand therapy selection"
+authors:
+  - family-names: Nalla
+    given-names: Sai Kiran Kumar
+  - family-names: Caselles
+    given-names: Olivier
+    orcid: "https://orcid.org/0000-0002-5404-5066"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/SaiKiranKumarNalla/TheraTrace"
+keywords:
+  - PET/CT
+  - PSMA
+  - FDG
+  - segmentation
+  - vision-language model
+  - nuclear medicine

@@ -1,0 +1,21 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Imaging data never enters the repository (AGENTS.md rule 6)
+*.nii.gz
+drive_sync/
+
+# Internal working logs: run logs, agent task files, VM session scripts, watchdog loops, run provenance.
+# They stay on the developer's disk; the public audit trail is RUNLOG.md, ERRORS.md and TESTS.md.
+logs/
+
+# Generated Kaggle kernel (scripts/radiomics/build_kernel.py)
+scripts/radiomics/build/
+
+# manuscript under review; kept local until posted
+preprint/
+docs/figures/paper/
+docs/paper.md

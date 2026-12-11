@@ -1,0 +1,169 @@
+{
+ "n_features_in": 107,
+ "n_reps": 26,
+ "reps": [
+  "original_firstorder_Skewness",
+  "original_shape_Elongation",
+  "original_shape_Flatness",
+  "original_gldm_GrayLevelNonUniformity",
+  "original_shape_MajorAxisLength",
+  "original_shape_LeastAxisLength",
+  "original_glcm_Idn",
+  "original_glcm_Correlation",
+  "original_shape_Sphericity",
+  "original_shape_SurfaceVolumeRatio",
+  "original_glszm_LargeAreaHighGrayLevelEmphasis",
+  "original_glcm_MCC",
+  "original_firstorder_10Percentile",
+  "original_firstorder_Minimum",
+  "original_glcm_Imc2",
+  "original_ngtdm_Busyness",
+  "original_glcm_Imc1",
+  "original_glszm_LargeAreaLowGrayLevelEmphasis",
+  "original_glcm_Idm",
+  "original_glcm_DifferenceAverage",
+  "original_firstorder_Median",
+  "original_glcm_ClusterShade",
+  "original_glszm_ZoneEntropy",
+  "original_glrlm_LongRunLowGrayLevelEmphasis",
+  "original_gldm_LargeDependenceHighGrayLevelEmphasis",
+  "original_gldm_SmallDependenceLowGrayLevelEmphasis"
+ ],
+ "adjusted": [
+  {
+   "feature": "firstorder_10Percentile",
+   "|rho| vol": 0.21,
+   "eps2 (FDG diseases, vol-adjusted)": 0.639,
+   "p": 0.0,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "firstorder_Median",
+   "|rho| vol": 0.28,
+   "eps2 (FDG diseases, vol-adjusted)": 0.566,
+   "p": 1.0564125858564385e-286,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "firstorder_Minimum",
+   "|rho| vol": 0.17,
+   "eps2 (FDG diseases, vol-adjusted)": 0.515,
+   "p": 5.761812873003047e-261,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glszm_LargeAreaLowGrayLevelEmphasis",
+   "|rho| vol": 0.07,
+   "eps2 (FDG diseases, vol-adjusted)": 0.463,
+   "p": 1.3089657886898442e-234,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glrlm_LongRunLowGrayLevelEmphasis",
+   "|rho| vol": 0.48,
+   "eps2 (FDG diseases, vol-adjusted)": 0.413,
+   "p": 2.299213749326102e-209,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glcm_Idm",
+   "|rho| vol": 0.01,
+   "eps2 (FDG diseases, vol-adjusted)": 0.308,
+   "p": 9.124674607777988e-157,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "gldm_GrayLevelNonUniformity",
+   "|rho| vol": 0.81,
+   "eps2 (FDG diseases, vol-adjusted)": 0.23,
+   "p": 2.2409220210956292e-117,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glcm_Idn",
+   "|rho| vol": 0.83,
+   "eps2 (FDG diseases, vol-adjusted)": 0.224,
+   "p": 2.205555941620106e-114,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glcm_DifferenceAverage",
+   "|rho| vol": 0.05,
+   "eps2 (FDG diseases, vol-adjusted)": 0.187,
+   "p": 1.0050506212110884e-95,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glcm_Correlation",
+   "|rho| vol": 0.79,
+   "eps2 (FDG diseases, vol-adjusted)": 0.169,
+   "p": 1.2894616301639582e-86,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glszm_LargeAreaHighGrayLevelEmphasis",
+   "|rho| vol": 0.66,
+   "eps2 (FDG diseases, vol-adjusted)": 0.165,
+   "p": 2.5062224533881558e-84,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "gldm_LargeDependenceHighGrayLevelEmphasis",
+   "|rho| vol": 0.65,
+   "eps2 (FDG diseases, vol-adjusted)": 0.142,
+   "p": 9.571181793453194e-73,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "ngtdm_Busyness",
+   "|rho| vol": 0.27,
+   "eps2 (FDG diseases, vol-adjusted)": 0.115,
+   "p": 2.550617677108722e-59,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "glcm_MCC",
+   "|rho| vol": 0.54,
+   "eps2 (FDG diseases, vol-adjusted)": 0.072,
+   "p": 1.0584062936647184e-37,
+   "p_fdr<0.05": true
+  },
+  {
+   "feature": "firstorder_Skewness",
+   "|rho| vol": 0.0,
+   "eps2 (FDG diseases, vol-adjusted)": 0.068,
+   "p": 2.4272002393697987e-35,
+   "p_fdr<0.05": true
+  }
+ ],
+ "classification": {
+  "SUVmax + volume | logistic": {
+   "lesion_bacc": 0.478,
+   "lesion_auc": 0.665,
+   "study_bacc": 0.54,
+   "study_auc": 0.724,
+   "n_studies": 478
+  },
+  "SUVmax + volume | random forest": {
+   "lesion_bacc": 0.436,
+   "lesion_auc": 0.636,
+   "study_bacc": 0.534,
+   "study_auc": 0.702,
+   "n_studies": 478
+  },
+  "reduced radiomics | logistic": {
+   "lesion_bacc": 0.734,
+   "lesion_auc": 0.887,
+   "study_bacc": 0.796,
+   "study_auc": 0.91,
+   "n_studies": 478
+  },
+  "reduced radiomics | random forest": {
+   "lesion_bacc": 0.717,
+   "lesion_auc": 0.885,
+   "study_bacc": 0.788,
+   "study_auc": 0.91,
+   "n_studies": 478
+  }
+ }
+}

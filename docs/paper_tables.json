@@ -1,0 +1,100 @@
+{
+ "cohort": [
+  [
+   "Patients",
+   "100"
+  ],
+  [
+   "PSMA total tumour volume, mL",
+   "373.1 (197.3–1063.4)"
+  ],
+  [
+   "FDG total tumour volume, mL",
+   "82.9 (25.7–257.5)"
+  ],
+  [
+   "PSMA lesions per patient",
+   "47.0 (22.8–104.5)"
+  ],
+  [
+   "FDG lesions per patient",
+   "19.5 (10.0–59.2)"
+  ],
+  [
+   "PSMA SUVmax",
+   "51.3 (36.8–78.4)"
+  ],
+  [
+   "Liver SUVmean (PSMA)",
+   "4.9 (3.7–6.0)"
+  ],
+  [
+   "FDG+/PSMA− volume (10 mm margin), mL",
+   "2.2 (0.1–11.4)"
+  ],
+  [
+   "Patients with FDG+/PSMA− ≥ 1 mL",
+   "57"
+  ],
+  [
+   "Eligible by TheraP (expert outlines)",
+   "30"
+  ],
+  [
+   "Eligible by VISION (expert outlines)",
+   "58"
+  ],
+  [
+   "Eligible by FDG screen (expert outlines)",
+   "43"
+  ],
+  [
+   "FDG-to-PSMA organ Dice (registration)",
+   "0.8 (0.7–0.8)"
+  ]
+ ],
+ "seg": [
+  [
+   "PSMA",
+   "0.61 (0.61)",
+   "0.96 (0.93)",
+   "5,068 / 6,841 (74%)",
+   "223 (4%)",
+   "0.99"
+  ],
+  [
+   "FDG",
+   "0.75 (0.66)",
+   "0.94 (0.81)",
+   "2,145 / 3,838 (56%)",
+   "155 (7%)",
+   "0.93"
+  ]
+ ],
+ "dec": [
+  [
+   "TheraP",
+   "82",
+   "0.52 (0.31–0.70)",
+   "12",
+   "4",
+   "2"
+  ],
+  [
+   "VISION",
+   "85",
+   "0.69 (0.52–0.82)",
+   "6",
+   "9",
+   "0"
+  ],
+  [
+   "FDG screen",
+   "74",
+   "0.49 (0.31–0.66)",
+   "18",
+   "5",
+   "3"
+  ]
+ ]
+}

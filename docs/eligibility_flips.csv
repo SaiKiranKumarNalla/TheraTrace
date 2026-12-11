@@ -1,0 +1,108 @@
+patient,rule,source,expert_decision,model_decision,flipped_criteria,expert_value,model_value,cause
+train_0001,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.94,1.26,registration
+train_0002,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0002,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.29,1.66,fdg_other_fp
+train_0004,VISION,raw,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,2,0,psma_missed_lesion
+train_0004,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,2,0,psma_missed_lesion
+train_0004,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,1.56,fdg_bone_fp
+train_0005,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.43,8.61,fdg_bone_fp
+train_0005,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.43,1.74,fdg_bone_fp
+train_0006,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,2,psma_extra_lesion
+train_0007,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0007,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.11,2.84,fdg_bone_fp
+train_0008,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,1.04,fdg_bone_fp
+train_0009,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,2,0,psma_missed_lesion
+train_0010,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,4.15,fdg_other_fp
+train_0010,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,5.72,fdg_other_fp
+train_0013,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,3,psma_extra_lesion
+train_0013,VISION,harm,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,2,psma_extra_lesion
+train_0013,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.08,22.8,fdg_other_fp
+train_0013,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.08,15.4,fdg_other_fp
+train_0014,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.36,41.2,fdg_other_fp
+train_0014,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.36,43.5,fdg_other_fp
+train_0017,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,2,psma_extra_lesion
+train_0024,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0024,VISION,harm,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0025,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0025,FDG_screen,raw,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,5.18,0,missed_fdg
+train_0025,FDG_screen,harm,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,5.18,0,missed_fdg
+train_0027,FDG_screen,raw,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,1.5,0,missed_fdg
+train_0027,FDG_screen,harm,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,1.5,0,missed_fdg
+train_0028,FDG_screen,harm,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,5.29,0.91,missed_fdg
+train_0029,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0029,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.08,2.57,fdg_bone_fp
+train_0029,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.08,1.24,fdg_bone_fp
+train_0031,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.18,10.5,fdg_bone_fp
+train_0032,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.21,5.37,fdg_other_fp
+train_0032,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.21,4.37,fdg_other_fp
+train_0033,VISION,raw,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,3,0,psma_missed_lesion
+train_0033,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,3,0,psma_missed_lesion
+train_0033,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,6.3,fdg_other_fp
+train_0033,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,4.64,fdg_other_fp
+train_0036,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0040,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,1.74,fdg_bone_fp
+train_0040,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,3.14,fdg_bone_fp
+train_0046,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0047,FDG_screen,harm,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,9.85,0.85,missed_fdg
+train_0049,TheraP,raw,eligible,ineligible,all measurable lesions SUVmax >= 10; FDG+/PSMA- disease < 1.0 mL,25.2; 0,3.68; 2.12,fdg_other_fp
+train_0049,TheraP,harm,eligible,ineligible,all measurable lesions SUVmax >= 10,25.2,4.5,psma_missed_lesion
+train_0049,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0049,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,2.12,fdg_other_fp
+train_0050,FDG_screen,raw,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,2.95,0.7,missed_fdg
+train_0050,FDG_screen,harm,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,2.95,0.13,missed_fdg
+train_0051,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,1.38,fdg_bone_fp
+train_0053,TheraP,raw,ineligible,eligible,all measurable lesions SUVmax >= 10,8.09,12.7,psma_extra_lesion
+train_0054,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,13.8,fdg_bone_fp
+train_0054,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,17.9,fdg_bone_fp
+train_0055,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0058,TheraP,raw,eligible,ineligible,all measurable lesions SUVmax >= 10; FDG+/PSMA- disease < 1.0 mL,11.1; 0.04,4.81; 2.65,fdg_other_fp
+train_0058,TheraP,harm,eligible,ineligible,all measurable lesions SUVmax >= 10; FDG+/PSMA- disease < 1.0 mL,11.1; 0.04,4.81; 1.02,fdg_other_fp
+train_0058,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0058,VISION,harm,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0058,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.04,2.65,fdg_other_fp
+train_0058,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.04,1.02,fdg_other_fp
+train_0060,TheraP,raw,ineligible,eligible,all measurable lesions SUVmax >= 10,3.79,12.9,psma_extra_lesion
+train_0060,TheraP,harm,ineligible,eligible,all measurable lesions SUVmax >= 10,3.79,12.9,psma_extra_lesion
+train_0060,VISION,raw,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0060,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0063,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,3,psma_extra_lesion
+train_0063,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,20.4,fdg_other_fp
+train_0063,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,12.3,fdg_other_fp
+train_0064,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.71,24,fdg_bone_fp
+train_0071,TheraP,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.05,4.7,fdg_other_fp
+train_0071,TheraP,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.05,1.26,fdg_other_fp
+train_0071,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.05,4.7,fdg_other_fp
+train_0071,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.05,1.26,fdg_other_fp
+train_0072,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,1.19,fdg_bone_fp
+train_0073,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,2,0,psma_missed_lesion
+train_0073,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.05,5.47,fdg_bone_fp
+train_0073,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.05,2.39,fdg_bone_fp
+train_0076,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0076,VISION,harm,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0079,VISION,raw,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,2,0,psma_missed_lesion
+train_0079,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.25,2.36,fdg_other_fp
+train_0079,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.25,9.33,fdg_other_fp
+train_0080,TheraP,raw,ineligible,eligible,all measurable lesions SUVmax >= 10,8.97,13.6,psma_extra_lesion
+train_0082,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,3.33,fdg_other_fp
+train_0082,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0,3.35,fdg_other_fp
+train_0084,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.4,2.09,fdg_other_fp
+train_0084,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.4,1.69,fdg_other_fp
+train_0085,TheraP,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.62,2.01,fdg_other_fp
+train_0085,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.62,2.01,fdg_other_fp
+train_0086,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0087,TheraP,raw,ineligible,eligible,all measurable lesions SUVmax >= 10,7.88,10.4,psma_extra_lesion
+train_0088,TheraP,raw,eligible,ineligible,all measurable lesions SUVmax >= 10,14.3,5.33,psma_missed_lesion
+train_0088,TheraP,harm,eligible,ineligible,all measurable lesions SUVmax >= 10,14.3,5.33,psma_missed_lesion
+train_0088,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0088,VISION,harm,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0090,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,3,psma_extra_lesion
+train_0090,VISION,harm,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0092,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0095,VISION,raw,eligible,ineligible,no measurable lesion with SUVmax <= liver SUVmean,0,1,psma_extra_lesion
+train_0095,FDG_screen,raw,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.33,90.5,fdg_other_fp
+train_0095,FDG_screen,harm,eligible,ineligible,FDG+/PSMA- disease < 1.0 mL,0.33,72.1,fdg_other_fp
+train_0096,VISION,raw,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0096,VISION,harm,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion
+train_0098,FDG_screen,raw,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,13.8,0,missed_fdg
+train_0098,FDG_screen,harm,ineligible,eligible,FDG+/PSMA- disease < 1.0 mL,13.8,0,missed_fdg
+train_0100,VISION,raw,ineligible,eligible,no measurable lesion with SUVmax <= liver SUVmean,1,0,psma_missed_lesion

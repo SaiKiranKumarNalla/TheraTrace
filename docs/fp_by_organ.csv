@@ -1,0 +1,11 @@
+region,FDG,PSMA
+"outside TS organs (soft tissue, nodes, salivary*)",25,45
+bone,68,41
+kidney/urinary,0,4
+lung,2,3
+other organs,3,2
+prostate,0,2
+bowel/stomach,0,1
+liver,1,1
+brain,0,0
+spleen/pancreas,0,0

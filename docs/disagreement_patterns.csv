@@ -1,0 +1,55 @@
+criteria,metric,n_disagree,n_agree,median_disagree,median_agree,p,p_holm
+FDG_screen,expert FDG+/PSMA- (mL),24,76,0.149,4.169,0.0002,0.0036
+FDG_screen,registration quality (organ Dice),24,76,0.754,0.741,0.0238,0.405
+FDG_screen,expert lesions FDG,24,76,14.5,24.5,0.0744,1.0
+FDG_screen,lesions detected PSMA,24,76,0.731,0.785,0.0751,1.0
+FDG_screen,expert lesions PSMA,24,76,35.5,58.5,0.1271,1.0
+FDG_screen,Dice FDG (harmonised),24,76,0.899,0.949,0.2291,1.0
+FDG_screen,expert PSMA burden (mL),24,76,341.545,470.667,0.2849,1.0
+FDG_screen,missed volume PSMA (mL),24,76,173.587,233.434,0.2959,1.0
+FDG_screen,extra volume FDG (mL),24,76,6.01,6.858,0.6865,1.0
+FDG_screen,Dice FDG (model as is),24,76,0.66,0.754,0.7468,1.0
+FDG_screen,Dice PSMA (harmonised),24,76,0.965,0.959,0.8244,1.0
+FDG_screen,Dice PSMA (model as is),24,76,0.632,0.608,0.8622,1.0
+FDG_screen,missed volume FDG (mL),24,76,20.332,11.854,0.8718,1.0
+FDG_screen,expert FDG burden (mL),24,76,72.075,83.1,0.8749,1.0
+FDG_screen,closeness to 1 mL cut-off (log10 distance),24,76,1.032,1.038,0.9581,1.0
+FDG_screen,extra lesions FDG,24,76,2.0,2.0,0.964,1.0
+FDG_screen,extra volume PSMA (mL),24,76,3.483,3.166,0.971,1.0
+FDG_screen,lesions detected FDG,24,76,0.569,0.561,0.9807,1.0
+VISION,expert FDG+/PSMA- (mL),15,85,0.083,2.986,0.0547,0.9854
+VISION,expert lesions FDG,15,85,14.0,23.0,0.2059,1.0
+VISION,missed volume FDG (mL),15,85,4.844,20.309,0.2732,1.0
+VISION,closeness to 1 mL cut-off (log10 distance),15,85,1.212,1.022,0.3119,1.0
+VISION,Dice PSMA (model as is),15,85,0.595,0.617,0.3491,1.0
+VISION,extra volume PSMA (mL),15,85,2.227,3.732,0.3876,1.0
+VISION,expert PSMA burden (mL),15,85,426.244,372.121,0.4343,1.0
+VISION,expert FDG burden (mL),15,85,29.838,83.023,0.475,1.0
+VISION,registration quality (organ Dice),15,85,0.751,0.747,0.5431,1.0
+VISION,missed volume PSMA (mL),15,85,222.32,191.71,0.556,1.0
+VISION,lesions detected PSMA,15,85,0.745,0.769,0.5854,1.0
+VISION,expert lesions PSMA,15,85,31.0,52.0,0.6851,1.0
+VISION,lesions detected FDG,15,85,0.457,0.562,0.7573,1.0
+VISION,extra volume FDG (mL),15,85,12.29,6.386,0.7795,1.0
+VISION,extra lesions FDG,15,85,2.0,2.0,0.8098,1.0
+VISION,Dice PSMA (harmonised),15,85,0.955,0.964,0.8168,1.0
+VISION,Dice FDG (harmonised),15,85,0.925,0.948,0.8394,1.0
+VISION,Dice FDG (model as is),15,85,0.701,0.758,0.8772,1.0
+TheraP,missed volume PSMA (mL),5,95,53.413,222.32,0.0027,0.0478
+TheraP,expert PSMA burden (mL),5,95,103.874,427.473,0.0029,0.0486
+TheraP,expert FDG+/PSMA- (mL),5,95,0.0,2.986,0.003,0.0486
+TheraP,expert lesions PSMA,5,95,14.0,53.0,0.0099,0.149
+TheraP,expert lesions FDG,5,95,7.0,23.0,0.0122,0.1701
+TheraP,closeness to 1 mL cut-off (log10 distance),5,95,2.0,1.022,0.0254,0.33
+TheraP,missed volume FDG (mL),5,95,4.096,18.777,0.0321,0.3853
+TheraP,expert FDG burden (mL),5,95,11.619,83.344,0.0476,0.524
+TheraP,extra volume PSMA (mL),5,95,1.984,3.732,0.0642,0.6425
+TheraP,Dice PSMA (harmonised),5,95,0.977,0.959,0.0849,0.7641
+TheraP,extra volume FDG (mL),5,95,4.902,7.215,0.1947,1.0
+TheraP,Dice FDG (model as is),5,95,0.796,0.743,0.4964,1.0
+TheraP,registration quality (organ Dice),5,95,0.76,0.75,0.5116,1.0
+TheraP,extra lesions FDG,5,95,1.0,2.0,0.5196,1.0
+TheraP,Dice PSMA (model as is),5,95,0.638,0.61,0.8181,1.0
+TheraP,lesions detected FDG,5,95,0.333,0.562,0.9495,1.0
+TheraP,Dice FDG (harmonised),5,95,0.949,0.943,0.9748,1.0
+TheraP,lesions detected PSMA,5,95,0.783,0.768,0.9937,1.0

@@ -1,0 +1,10 @@
+subset,n,metric,point,ci95_lo,ci95_hi
+all,100,discordant_icc_log1p_harm,0.7652,0.6293,0.8635
+all,100,discordant_bias_ml_harm,0.2969,0.0,0.97
+all,100,kappa_fdg_screen_harm,0.493,0.3142,0.6581
+organ_dice>=0.65,77,discordant_icc_log1p_harm,0.6086,0.4225,0.7686
+organ_dice>=0.65,77,discordant_bias_ml_harm,0.4645,0.0,1.1002
+organ_dice>=0.65,77,kappa_fdg_screen_harm,0.3889,0.2009,0.5784
+organ_dice>=0.70,68,discordant_icc_log1p_harm,0.5861,0.3651,0.7661
+organ_dice>=0.70,68,discordant_bias_ml_harm,0.6143,0.0,1.2075
+organ_dice>=0.70,68,kappa_fdg_screen_harm,0.3949,0.1891,0.5956

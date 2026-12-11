@@ -1,0 +1,7 @@
+definition,source,n_expert_eligible,n_model_eligible,agreement,kappa
+all >=0.5 mL,raw,5,4,0.91,-0.05
+all >=0.5 mL,harm,5,2,0.95,0.26
+all >=10 mm,raw,2,1,0.97,-0.01
+all >=10 mm,harm,2,3,0.97,0.39
+<=5 targets >=10 mm (RECIST-like),raw,27,11,0.8,0.38
+<=5 targets >=10 mm (RECIST-like),harm,27,23,0.82,0.52
