@@ -211,3 +211,9 @@ confounded by lesion size beyond the existing caveat.
 Fix: not fixed yet. Preprint now describes the stricter criterion and the size confounding explicitly. Suggested fix:
 use overlap with the AI mask (any overlap, or intersection / lesion volume), as in lesion_level_eval, and rerun
 domain_shift.py. Commit: uncommitted.
+
+## 2026-12-15 — Gemini blind review failed
+- Symptom: Gemini CLI returned HTTP 400 `API_KEY_INVALID`.
+- Cause: the stored Gemini API key is invalid or expired.
+- Fix: pending; the user needs to supply a valid key, then rerun with preprint/reviews/round2_2026-12-15/full_prompt.txt.
+- Commit: none.

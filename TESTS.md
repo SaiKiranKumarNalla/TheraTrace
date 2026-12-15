@@ -219,3 +219,7 @@ called discordant; size statement not scored as below-uptake; contrast clauses s
 smoke runs separate; PETCT_PRED_DIR switches prediction reads from rclone to a local folder). Full suite via
 `python theratrace.py test`: **140 passed, 2 warnings in 6.60s**. Dry check: `pending_jobs` on qc_arms.jsonl finds
 0 pending of 300 (resume recognises every existing report; no GPU used).
+## 2026-12-14 — decision-margin AUC (scripts/evaluation/margin_auc.py)
++4 tests in tests/test_margin_auc.py (Mann-Whitney AUC: perfect, ties, one class; relative distances per criterion;
+missing values give distance 0; operating point reaches the requested sensitivity with fewest flags). Full suite
+(PYTHONPATH=src): **157 passed in 7.09s**.

@@ -1,0 +1,58 @@
+{
+  "TheraP": {
+    "est": 0.452,
+    "lo": 0.303,
+    "hi": 0.606,
+    "n_pos": 16,
+    "n": 98,
+    "operating_point": {
+      "cutoff": 1.39,
+      "sensitivity": 0.875,
+      "specificity": 0.22,
+      "flagged": 78,
+      "n": 98
+    }
+  },
+  "VISION": {
+    "est": 0.726,
+    "lo": 0.575,
+    "hi": 0.863,
+    "n_pos": 15,
+    "n": 100,
+    "operating_point": {
+      "cutoff": 0.314,
+      "sensitivity": 0.867,
+      "specificity": 0.471,
+      "flagged": 58,
+      "n": 100
+    }
+  },
+  "FDG_screen": {
+    "est": 0.63,
+    "lo": 0.496,
+    "hi": 0.763,
+    "n_pos": 23,
+    "n": 97,
+    "operating_point": {
+      "cutoff": 14.43,
+      "sensitivity": 0.87,
+      "specificity": 0.324,
+      "flagged": 70,
+      "n": 97
+    }
+  },
+  "any": {
+    "est": 0.616,
+    "lo": 0.5,
+    "hi": 0.728,
+    "n_pos": 34,
+    "n": 100,
+    "operating_point": {
+      "cutoff": 0.314,
+      "sensitivity": 0.853,
+      "specificity": 0.364,
+      "flagged": 71,
+      "n": 100
+    }
+  }
+}

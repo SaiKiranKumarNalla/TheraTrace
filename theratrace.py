@@ -49,7 +49,7 @@ STAGES: dict[str, tuple[str, list[list[str]]]] = {  # stage -> (description, com
         *[[PY, f"{E}/check_reports.py", ARMS, "--arm", m, "--tag", m] for m in ("M1", "M2", "M3")],
         [PY, f"{E}/check_reports.py", REPORTS, "--tag", "pipeline40"],  # full reports -> docs/q2_pipeline40.csv
         [PY, f"{E}/robustness_ci.py"], [PY, f"{E}/registration_sensitivity.py"], [PY, f"{E}/therap_sensitivity.py"],
-        [PY, f"{E}/decision_margin.py"], [PY, f"{E}/flip_analysis.py"], [PY, f"{E}/per_patient_lesions.py"],
+        [PY, f"{E}/decision_margin.py"], [PY, f"{E}/margin_auc.py"], [PY, f"{E}/flip_analysis.py"], [PY, f"{E}/per_patient_lesions.py"],
         [PY, f"{E}/paper_metrics.py"]]),  # last: every headline number with its 95% CI, from the tables above
     "figures": ("manuscript figures", [[PY, f"{F}/paper_figures.py"]]),
     "test": ("unit tests (synthetic data)", [[PY, "-m", "pytest", "-q"]]),

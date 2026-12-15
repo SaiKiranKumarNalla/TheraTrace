@@ -20,9 +20,9 @@
 - We asked a different question: **does the AI lead to the same treatment decision as the expert?**
 
 **Answer:**
-- The AI's outlines matched the expert's very closely (Dice 0.96 for PSMA, 0.94 for FDG).
-- Even so, **34 of 100 patients** had at least one treatment decision that changed.
-- A second AI asked to double-check the results did not find the wrong decisions any better than picking patients at random.
+- Raw AI outlines had modest overlap with expert outlines (median Dice 0.61 for PSMA, 0.75 for FDG), rising to 0.96 and 0.94 after border harmonisation to the expert SUV thresholds.
+- Even after harmonisation, **34 of 100 patients** had at least one discordant binary criterion result (**37 of 100** including 3 indeterminate outputs due to empty AI FDG segmentations).
+- A second AI (MedGemma 2, zero-shot on static 2D views) asked to double-check the results did not find the discordant patients any better than picking patients at random.
 
 ## What we did
 
@@ -42,18 +42,19 @@ The expert outlines were used only at the end, to score the pipeline.
 
 ## What we found
 
-### 1. Good outlines, but changed decisions
+### 1. Good harmonised outlines, but changed criterion results
 
 | | PSMA scan | FDG scan |
 |---|---|---|
-| Overlap with expert (Dice, median) | 0.96 | 0.94 |
+| Raw overlap with expert (Dice, median) | 0.61 | 0.75 |
+| Harmonised overlap with expert (Dice, median) | 0.96 | 0.94 |
 | Expert tumours the AI found | 74% | 56% |
 
-| Rule | Same decision as expert | Wrongly excluded | Wrongly included |
-|---|---|---|---|
-| TheraP | 82 / 100 | 11 | 7 |
-| VISION | 85 / 100 | 6 | 9 |
-| FDG check | 76 / 100 | 18 | 6 |
+| Criterion (PET-only surrogate, rules v2.1) | Same result as expert | Ineligible only on AI | Eligible only on AI | Indeterminate | Binary κ (3-cat κ) |
+|---|---|---|---|---|---|
+| TheraP-like | 82 / 100 | 12 | 4 | 2 | 0.57 (0.55) |
+| VISION-like | 85 / 100 | 6 | 9 | 0 | 0.69 (0.69) |
+| FDG screen | 74 / 100 | 18 | 5 | 3 | 0.49 (0.47) |
 
 - **Most errors would withhold treatment.** Two out of three errors excluded a patient the expert's outlines made eligible.
 - **The main cause is small extra regions.** The FDG rule excludes a patient once more than 1 mL of cancer shows on FDG but not on PSMA. A few small extra spots outlined by the AI are enough to cross that line.
@@ -74,13 +75,15 @@ We compared four ways of deciding which patients a human should re-check:
 - **The fixed rule and MedGemma did catch badly outlined scans.** But the decision errors come from small spots that look normal on the images.
 - **Given the measurements, MedGemma almost always agreed with them.** It flagged only 3 of 100 patients.
 
-### 3. The written reports were mostly correct
+### 3. The written reports restated decisions accurately, with verified free-text errors
 
-- **80 of 100 AI-written reports had no detected error**, and every treatment decision was repeated correctly.
-- The errors that did occur:
-  - saying an FDG tumour also showed on PSMA when it did not (14);
-  - naming the wrong body location (12);
-  - quoting numbers that were not in the data (11).
+- **Every computed criterion result was restated accurately (300 / 300).**
+- Automated checking flagged **37 potential free-text errors across 20 of 100 full reports** (80 / 100 without a flag).
+- Full manual audit of all 37 flags confirmed **27 genuine errors (73% precision, 95% CI 57–85%) across 13 of 100 reports**:
+  - wrong FDG/PSMA concordance status (**11 / 14** confirmed);
+  - wrong anatomical site (**7 / 12** confirmed);
+  - unsupported numbers / ungrounded tracer names or doses (**9 / 11** confirmed).
+- Checker recall on unflagged reports was not measured and claims of absence were not checked.
 
 ### 4. Extra: tumour texture measurements (radiomics)
 

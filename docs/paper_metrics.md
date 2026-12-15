@@ -66,7 +66,7 @@ Patients with ≥ 1 discordant binary output: 34/100 (34%, 25–44%); any non-ag
 | Review M2 | 95/100 (95%, 89–98%) | 12 | 0.12 (0.02–0.27) | {'wrong_status': 12, 'wrong_site': 0, 'unsupported_number': 0, 'unknown_id': 0} |
 | Review M3 | 91/100 (91%, 84–95%) | 20 | 0.20 (0.07–0.36) | {'wrong_status': 17, 'wrong_site': 3, 'unsupported_number': 0, 'unknown_id': 0} |
 
-Decisions restated correctly (full reports): 300/300 (100%, 99–100%). Checker precision: 9/12 (75%, 47–91%).
+Decisions restated correctly (full reports): 300/300 (100%, 99–100%). Checker precision: 27/37 (73%, 57–85%).
 
 ## Robustness (pass-through)
 
@@ -74,76 +74,52 @@ Decisions restated correctly (full reports): 300/300 (100%, 99–100%). Checker 
 {
  "margin_agreement": [
   {
-   "rule": "TheraP",
+   "rule": "FDG_screen",
    "margin_mm": 5,
-   "agreement": 0.9,
-   "kappa": 0.558,
-   "flips_to_ineligible": 4,
-   "flips_to_eligible": 6
+   "agreement": 0.82,
+   "kappa": 0.455,
+   "flips_to_ineligible": 10,
+   "flips_to_eligible": 5
   },
   {
-   "rule": "VISION",
+   "rule": "TheraP",
    "margin_mm": 5,
-   "agreement": 0.85,
-   "kappa": 0.689,
-   "flips_to_ineligible": 6,
-   "flips_to_eligible": 9
+   "agreement": 0.88,
+   "kappa": 0.525,
+   "flips_to_ineligible": 5,
+   "flips_to_eligible": 5
   },
   {
    "rule": "FDG_screen",
-   "margin_mm": 5,
-   "agreement": 0.84,
-   "kappa": 0.482,
-   "flips_to_ineligible": 10,
-   "flips_to_eligible": 6
+   "margin_mm": 10,
+   "agreement": 0.74,
+   "kappa": 0.493,
+   "flips_to_ineligible": 18,
+   "flips_to_eligible": 5
   },
   {
    "rule": "TheraP",
    "margin_mm": 10,
    "agreement": 0.82,
-   "kappa": 0.521,
-   "flips_to_ineligible": 11,
-   "flips_to_eligible": 7
-  },
-  {
-   "rule": "VISION",
-   "margin_mm": 10,
-   "agreement": 0.85,
-   "kappa": 0.689,
-   "flips_to_ineligible": 6,
-   "flips_to_eligible": 9
+   "kappa": 0.574,
+   "flips_to_ineligible": 12,
+   "flips_to_eligible": 4
   },
   {
    "rule": "FDG_screen",
-   "margin_mm": 10,
-   "agreement": 0.76,
-   "kappa": 0.493,
-   "flips_to_ineligible": 18,
-   "flips_to_eligible": 6
+   "margin_mm": 15,
+   "agreement": 0.7,
+   "kappa": 0.464,
+   "flips_to_ineligible": 23,
+   "flips_to_eligible": 4
   },
   {
    "rule": "TheraP",
    "margin_mm": 15,
    "agreement": 0.8,
-   "kappa": 0.558,
-   "flips_to_ineligible": 14,
-   "flips_to_eligible": 6
-  },
-  {
-   "rule": "VISION",
-   "margin_mm": 15,
-   "agreement": 0.85,
-   "kappa": 0.689,
-   "flips_to_ineligible": 6,
-   "flips_to_eligible": 9
-  },
-  {
-   "rule": "FDG_screen",
-   "margin_mm": 15,
-   "agreement": 0.72,
-   "kappa": 0.458,
-   "flips_to_ineligible": 23,
-   "flips_to_eligible": 5
+   "kappa": 0.601,
+   "flips_to_ineligible": 15,
+   "flips_to_eligible": 3
   }
  ],
  "margin_volume": [
@@ -256,26 +232,26 @@ Decisions restated correctly (full reports): 300/300 (100%, 99–100%). Checker 
   {
    "definition": "all >=0.5 mL",
    "source": "harm",
-   "n_expert_eligible": 5,
+   "n_expert_eligible": 4,
    "n_model_eligible": 2,
-   "agreement": 0.95,
-   "kappa": 0.26
+   "agreement": 0.96,
+   "kappa": 0.315
   },
   {
    "definition": "all >=10 mm",
    "source": "harm",
    "n_expert_eligible": 2,
-   "n_model_eligible": 3,
+   "n_model_eligible": 2,
    "agreement": 0.97,
-   "kappa": 0.39
+   "kappa": 0.49
   },
   {
-   "definition": "<=5 targets >=10 mm (RECIST-like)",
+   "definition": "<=5 targets >=10 mm (main)",
    "source": "harm",
-   "n_expert_eligible": 27,
-   "n_model_eligible": 23,
+   "n_expert_eligible": 30,
+   "n_model_eligible": 21,
    "agreement": 0.82,
-   "kappa": 0.52
+   "kappa": 0.574
   }
  ],
  "raw_vs_harm_kappa": [
@@ -357,10 +333,10 @@ Decisions restated correctly (full reports): 300/300 (100%, 99–100%). Checker 
   }
  ],
  "sources": [
-  "docs/eligibility_agreement.csv",
+  "drive_sync/cases/cases_v3.jsonl",
+  "drive_sync/cases/pipeline.jsonl",
   "docs/discordant_volume_agreement.csv",
   "docs/registration_sensitivity.csv",
-  "docs/therap_measurable_sensitivity.csv",
   "docs/ci_table.csv",
   "docs/noextra_ablation.csv"
  ]

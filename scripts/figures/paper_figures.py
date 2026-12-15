@@ -384,14 +384,14 @@ scan = pd.read_csv("drive_sync/eval/deep_psma_scan_metrics_v2.csv")  # per-scan 
 les = pd.read_csv("drive_sync/eval/lesion_level.csv")  # lesion-level matched/missed/extra
 ev = pd.read_csv("docs/eval_qc.csv")  # Q3 truth + every trigger's review decision
 ci = pd.read_csv("docs/ci_table.csv").set_index("metric") if "metric" in pd.read_csv("docs/ci_table.csv").columns else None
-RULES = {"TheraP": "TheraP", "VISION": "VISION", "FDG_screen": "FDG screen"}
+RULES = {"TheraP": "TheraP-like", "VISION": "VISION-like", "FDG_screen": "FDG screen"}
 ai = {p: {t["rule"]: t["decision"] for t in r["case"]["trace"]} for p, r in pipe.items()}
 wrong = ev.set_index("patient")["wrong_decisions"].fillna("") != ""
 need = ev.set_index("patient")["V1_needs_review"].astype(bool)
 TRIG = [("V0", "No review"), ("V3", "QC rule"), ("M1", "MedGemma M1 (images)"), ("M2", "MedGemma M2 (+ measurements)"),
         ("M3", "MedGemma M3 (+ QC findings)"), ("V3+M3", "QC rule or MedGemma M3")]  # review triggers compared
 rev = {v: ev.set_index("patient")[f"{v}_review"].astype(bool) for v, _ in TRIG}
-SHORT = {"eligible": "Eligible", "ineligible": "Not eligible", "indeterminate": "Indeterminate"}  # display names
+SHORT = {"eligible": "Met", "ineligible": "Not met", "indeterminate": "Indeterminate"}  # display names
 
 
 def dec_colour(e, a):
@@ -420,13 +420,13 @@ def graphical_abstract():
     fig = plt.figure(figsize=(W, fh)); cv = canvas(fig)
     cv.text(0.0, fh - 0.02, "Decision-level evaluation of AI segmentation and vision–language review "
             "for PSMA radioligand therapy selection", fontsize=8.5, fontweight="bold", va="top")
-    cv.text(0.0, fh - 0.2, "100 patients with PSMA and FDG PET/CT (DEEP-PSMA). Identical rule scripts applied to expert and to AI outlines",
+    cv.text(0.0, fh - 0.2, "100 patients with PSMA and FDG PET/CT (DEEP-PSMA). The same quantification and criteria applied to expert and to model outlines",
             fontsize=6.8, color=DARK, va="top")
     top, bot = fh - 0.42, 0.02  # vertical extent of the stage frames (in)
     sws, gap = [1.15, 1.15, 0.98, 1.02], 0.15  # stage widths and inter-stage gap (in)
     xs = list(np.cumsum([0] + [w_ + gap for w_ in sws[:-1]]))  # stage left edges
-    heads = ["Input", "AI segmentation", "Eligibility rules", "VLM review"]
-    subs = ["PSMA and FDG PET/CT", "LesionTracer, zero-shot,\nharmonised", "Applied by deterministic\nscripts to AI and\nexpert outlines",
+    heads = ["Input", "AI segmentation", "Trial criteria", "VLM review"]
+    subs = ["PSMA and FDG PET/CT", "LesionTracer, zero-shot,\nharmonised", "Same software applied\nto model and\nexpert outlines",
             "MedGemma 26B,\naccept / flag per tracer"]
     for x, sw, h, s in zip(xs, sws, heads, subs):
         box(cv, x, bot, sw, top - bot)  # stage frame
@@ -450,14 +450,14 @@ def graphical_abstract():
     # stage 3: the three rules and what they are applied to
     for k, r in enumerate(["TheraP", "VISION", "FDG screen"]):
         cv.text(xs[2] + 0.05, top - 0.6 - k * 0.2, r, fontsize=6.6, fontweight="bold", va="top")
-    cv.text(xs[2] + 0.05, bot + 0.07, "AI outlines →\nAI-outline outputs;\nexpert outlines →\nexpert-outline outputs", fontsize=6, color=DARK,
+    cv.text(xs[2] + 0.05, bot + 0.07, "AI outlines →\nAI-outline results;\nexpert outlines →\nexpert-outline results", fontsize=6, color=DARK,
             va="bottom", linespacing=1.15)
     # stage 4: the three input arms
     for k, (m, d) in enumerate([("M1", "images"), ("M2", "+ measurements"), ("M3", "+ QC findings")]):
         y = top - 0.6 - k * 0.2
         cv.text(xs[3] + 0.05, y, m, fontsize=6.6, fontweight="bold", va="top")
         cv.text(xs[3] + 0.3, y, d, fontsize=6.1, color=DARK, va="top")
-    cv.text(xs[3] + 0.05, bot + 0.07, "Also writes the report,\nchecked by\nTheraTrace-Check", fontsize=6, color=DARK, va="bottom", linespacing=1.15)
+    cv.text(xs[3] + 0.05, bot + 0.07, "Also writes the report,\nchecked by an\nautomated checker", fontsize=6, color=DARK, va="bottom", linespacing=1.15)
     # key results panel (2 columns x 3 rows)
     rx = xs[3] + sws[3] + gap; rw = W - rx
     arrow(cv, (xs[3] + sws[3] + 0.02, (top + bot) / 2), (rx - 0.02, (top + bot) / 2))
@@ -467,10 +467,10 @@ def graphical_abstract():
     n_wrong = int(wrong.sum())  # patients with >= 1 decision discordant with the reference
     # two columns: left = where AI works, right = where it does not (row-major order alternates the columns)
     res = [(f"{disc.dice_harm_PSMA.median():.2f} / {disc.dice_harm_FDG.median():.2f}", "median Dice,\nPSMA / FDG", INK),
-           (f"{n_wrong} / 100", "patients with ≥ 1\ndiscordant rule output", ACC),
+           (f"{n_wrong} / 100", "patients with ≥ 1\ndiscordant criterion result", ACC),
            ("> 90%", "PSMA lesions > 1 mL\ndetected", INK),
            ("< 50%", "lesions < 0.5 mL\ndetected", ACC),
-           ("100%", "rule outputs restated\ncorrectly in reports", INK),
+           ("100%", "criterion results restated\ncorrectly in reports", INK),
            ("Chance", "detection of discordant\noutputs by VLM review", ACC)]
     cwr = (rw - 0.1) / 2  # results column width (in)
     for k, (big, small, col) in enumerate(res):
@@ -495,7 +495,7 @@ def fig_pipeline():
     top, bot = fh - 0.02, fh - 2.42  # frame extent (in)
     cw, g = 1.3, (W - 5 * 1.3) / 4  # column width and gap (in)
     xs = [i * (cw + g) for i in range(5)]
-    heads = ["1  Input", "2  AI segmentation", "3  Quantification", "4  Eligibility rules", "5  VLM review"]
+    heads = ["1  Input", "2  AI segmentation", "3  Quantification", "4  Trial criteria", "5  VLM review"]
     for x, t in zip(xs, heads):
         box(cv, x, bot, cw, top - bot)  # step frame
         cv.text(x + 0.06, top - 0.06, t, fontsize=7, fontweight="bold", va="top")
@@ -529,9 +529,9 @@ def fig_pipeline():
     cv.text(xs[2] + cw / 2, cap_y, "SUVbw; targets ≥ 10 mm; FDG\nmapped to PSMA space (rigid),\n10 mm margin", ha="center", va="bottom",
             fontsize=6.2, color=DARK, linespacing=1.1)
     # 4 rules: criterion lines ('met' / 'not met') and the decision
-    rules = [("TheraP", ["SUVmax ≥ 20: met", "Target SUVmax ≥ 10: met", "FDG+/PSMA− < 1 mL: not met"], "Not eligible"),
-             ("VISION", ["≥ 1 measurable lesion: met", "No lesion ≤ liver: met"], "Eligible"),
-             ("FDG screen", ["FDG+/PSMA− < 1 mL: not met"], "Not eligible")]
+    rules = [("TheraP", ["SUVmax ≥ 20: met", "Target SUVmax ≥ 10: met", "FDG+/PSMA− < 1 mL: not met"], "Not met"),
+             ("VISION", ["≥ 1 measurable lesion: met", "No lesion ≤ liver: met"], "Met"),
+             ("FDG screen", ["FDG+/PSMA− < 1 mL: not met"], "Not met")]
     y = top - 0.38
     for r, crit, d in rules:
         cv.text(xs[3] + 0.07, y, r, fontsize=6.6, fontweight="bold", va="top")
@@ -539,7 +539,7 @@ def fig_pipeline():
         for k, cr in enumerate(crit):
             cv.text(xs[3] + 0.07, y - 0.15 - k * 0.135, cr, fontsize=6, va="top", color=DARK)
         y -= 0.22 + 0.135 * len(crit)  # next rule block
-    cv.text(xs[3] + cw / 2, cap_y, "Rules v2.1, deterministic; not\nassessable → indeterminate", ha="center", va="bottom", fontsize=6.2, color=DARK)
+    cv.text(xs[3] + cw / 2, cap_y, "Fixed criteria; not\nassessable → indeterminate", ha="center", va="bottom", fontsize=6.2, color=DARK)
     # 5 review
     x5 = xs[4] + 0.07
     cv.text(x5, top - 0.38, "QC rule", fontsize=6.6, fontweight="bold", va="top")
@@ -549,7 +549,7 @@ def fig_pipeline():
     cv.text(x5, top - 1.03, textwrap.fill(quote, 27), fontsize=6, style="italic", va="top", color=DARK, linespacing=1.2)
     cv.text(x5, top - 1.75, "Outcome", fontsize=6.6, fontweight="bold", va="top")
     cv.text(x5, top - 1.9, "No review requested;\noutputs not flagged", fontsize=6, va="top", color=DARK, linespacing=1.15)
-    cv.text(xs[4] + cw / 2, cap_y, "Report written by MedGemma,\nchecked by TheraTrace-Check", ha="center", va="bottom", fontsize=6.2, color=DARK)
+    cv.text(xs[4] + cw / 2, cap_y, "Report written by MedGemma,\nchecked automatically", ha="center", va="bottom", fontsize=6.2, color=DARK)
     # ---- b: evaluation against expert outlines ----
     yb = bot - 0.16  # top of panel b
     letter_at(fig, -0.16, yb, "b")
@@ -568,9 +568,9 @@ def fig_pipeline():
     rows = [("", "Expert outlines", "AI outlines", ""),
             ("FDG+/PSMA− volume", "0.0 mL", "4.64 mL", "Two additional FDG foci"),
             ("Lesions ≤ liver SUVmean", "3", "0", "Faint lesions not segmented"),
-            ("FDG screen", "Eligible", "Not eligible", "Negative only on AI"),
-            ("VISION", "Not eligible", "Eligible", "Positive only on AI"),
-            ("TheraP", "Not eligible", "Not eligible", "Concordant")]
+            ("FDG screen", "Met", "Not met", "Negative only on model"),
+            ("VISION", "Not met", "Met", "Positive only on model"),
+            ("TheraP", "Not met", "Not met", "Concordant")]
     tx = [2.3, 3.72, 4.72, 5.68]  # table column x (in)
     rp = 0.25  # row pitch (in)
     ty0 = yb - 0.45
@@ -584,8 +584,8 @@ def fig_pipeline():
             cv.plot([tx[0], W], [y - 0.16] * 2, color=INK, lw=0.4)  # header rule
     yend = ty0 - 5 * rp - 0.16
     cv.plot([tx[0], W], [yend] * 2, color=INK, lw=0.6)  # bottom rule
-    cv.text(tx[0], yend - 0.1, f"FDG Dice {disc.loc[pid, 'dice_harm_FDG']:.2f}. Two of three rule outputs differ from the\n"
-            "expert-outline outputs. Neither the QC rule nor MedGemma requested review.", fontsize=6.4, va="top", color=DARK, linespacing=1.2)
+    cv.text(tx[0], yend - 0.1, f"FDG Dice {disc.loc[pid, 'dice_harm_FDG']:.2f}. Two of three criterion results differ from the\n"
+            "expert-outline results. Neither the QC rule nor MedGemma requested review.", fontsize=6.4, va="top", color=DARK, linespacing=1.2)
     credit(fig)  # fused slices and MIPs from DEEP-PSMA
     save(fig, "fig1_pipeline")
 
@@ -626,52 +626,45 @@ def fig1():
         """Horizontal centre of column i (in)."""
         return xs[i] + cws[i] / 2
 
-    dash = (0, (3, 2))  # dashed frame = reference arm (evaluation only)
-    hA, h = 0.66, 0.56  # VLM-row and outline-row node heights (in)
-    yA = fh - 0.14 - hA  # VLM branch (AI model 2) row bottom
-    yB = yA - 0.52 - h  # AI-outline row bottom
-    yC = yB - 0.16 - h  # expert-outline row bottom
-    hBC = yB + h - yC  # height of the nodes spanning both outline rows
+    dash = (0, (3, 2))  # dashed frame = expert-outline arm (evaluation only)
+    h = 0.56  # node height of every row (in)
+    yE = fh - 0.12 - h  # top row: expert-outline arm (comparator)
+    yA = yE - 0.16 - h  # middle row: automated pipeline on AI outlines
+    yR = yA - 0.42 - h  # bottom row: review by AI model 2 and the QC rule
+    hEA = yE + h - yA  # height of nodes spanning the expert and AI rows
     letter_at(fig, -0.16, fh, "a")
-    # ---- outline rows: two sources, one rule engine, two decision sets, one comparison ----
-    node(xs[0], yC, cws[0], hBC, "PET/CT", "PSMA and FDG,\n100 patients\n(DEEP-PSMA)")
-    node(xs[1], yB, cws[1], h, "AI model 1", "LesionTracer, zero-shot,\nharmonised: AI outlines")
-    node(xs[1], yC, cws[1], h, "Expert outlines", "SUV threshold;\nphysiological uptake\nremoved", ec=GREY, ls=dash)
-    node(xs[2], yC, cws[2], hBC, "One rule engine", "identical scripts for\nboth outline sources\n\nquantification, then\nTheraP, VISION,\nFDG screen",
-         ec=INK, lw=0.9)
-    node(xs[3], yB, cws[3], h, "AI-outline outputs", "eligible / not eligible /\nindeterminate")
-    node(xs[3], yC, cws[3], h, "Expert-outline outputs", "comparator,\nnot ground truth", ec=GREY, ls=dash)
-    node(xs[4], yC, cws[4], hBC, "Comparison per rule", "agreement, Cohen's κ;\ndiscordance by\ndirection;\nnear vs far from\nthreshold",
-         ec=INK, lw=0.9)
-    for y in (yB + h / 2, yC + h / 2):  # identical flow on the AI row and on the expert row
+    # ---- pipeline and comparator: numbered steps match Methods Steps 1-5 ----
+    node(xs[0], yA, cws[0], hEA, "(1) PET/CT", "PSMA and FDG,\n100 patients\n(DEEP-PSMA)")
+    node(xs[1], yE, cws[1], h, "Expert outlines", "SUV threshold; physiological\nuptake removed", ec=GREY, ls=dash)
+    node(xs[1], yA, cws[1], h, "(2) AI model 1", "LesionTracer, zero-shot;\nharmonised AI outlines")
+    node(xs[2], yA, cws[2], hEA, "Same software, both arms", "(3) quantification\n(4) PET-only, simplified\ntrial-like criteria:\nTheraP-like, VISION-like,\nFDG screen", ec=INK, lw=0.9)
+    node(xs[3], yE, cws[3], h, "Expert-outline results", "comparator,\nnot ground truth", ec=GREY, ls=dash)
+    node(xs[3], yA, cws[3], h, "AI-outline results", "met / not met /\nindeterminate")
+    node(xs[4], yA, cws[4], hEA, "Agreement", "per criterion: Cohen's κ;\ndirection of discordance;\ndistance to cut-off", ec=INK, lw=0.9)
+    for y in (yE + h / 2, yA + h / 2):  # identical flow in both arms
         arrow(cv, (xs[0] + cws[0], y), (xs[1], y))  # images -> outlines
-        arrow(cv, (xs[1] + cws[1], y), (xs[2], y))  # outlines -> the one rule engine
-        arrow(cv, (xs[2] + cws[2], y), (xs[3], y))  # rule engine -> decisions
-        arrow(cv, (xs[3] + cws[3], y), (xs[4], y))  # decisions -> comparison
-    # ---- VLM branch (AI model 2), fed by the AI outlines and the rule engine ----
-    node(xs[0], yA, cws[0], hA, "QC rule (script)", "non-AI comparator;\nunexplained uptake")
-    wM = xs[2] + cws[2] - xs[1]  # MedGemma node spans the outline and rule-engine columns
-    node(xs[1], yA, wM, hA, "AI model 2: MedGemma 26B",
-         "vision–language model, zero-shot; reads MIPs with AI contours\nM1: images;  M2: + measurements;  M3: + QC findings")
-    node(xs[3], yA, cws[3], hA, "VLM output", "accept / flag per tracer;\nwritten report")
-    node(xs[4], yA, cws[4], hA, "VLM evaluation", "flags vs need for review;\nreport vs its inputs")
-    arrow(cv, (xs[0] + cws[0], yA + hA / 2), (xs[1], yA + hA / 2))  # QC findings -> MedGemma (arm M3)
-    arrow(cv, (xs[2] + cws[2], yA + hA / 2), (xs[3], yA + hA / 2))  # MedGemma -> verdicts and report
-    arrow(cv, (xs[3] + cws[3], yA + hA / 2), (xs[4], yA + hA / 2))  # verdicts -> evaluation
-    yl = (yA + yB + h) / 2  # vertical centre of the gap between the VLM row and the AI row
-    arrow(cv, (mid(1), yB + h), (mid(1), yA))  # AI outlines -> MedGemma (MIPs with contours)
-    cv.text(mid(1) + 0.05, yl, "MIPs with AI contours", fontsize=6, color=DARK, va="center")
-    arrow(cv, (mid(2), yB + h), (mid(2), yA))  # rule engine -> MedGemma (arms M2, M3)
-    cv.text(mid(2) + 0.05, yl, "measurements and\nrule outputs (M2, M3)", fontsize=6, color=DARK, va="center", linespacing=1.1)
-    arrow(cv, (mid(4), yB + h), (mid(4), yA))  # reference -> VLM evaluation
-    cv.text(mid(4) - 0.05, yl, "comparison", fontsize=6, color=DARK, va="center", ha="right")
+        arrow(cv, (xs[1] + cws[1], y), (xs[2], y))  # outlines -> shared software
+        arrow(cv, (xs[2] + cws[2], y), (xs[3], y))  # software -> criterion results
+        arrow(cv, (xs[3] + cws[3], y), (xs[4], y))  # results -> agreement
+    # ---- review row: AI model 2 and the non-AI comparator, fed by the AI arm only ----
+    node(xs[1], yR, cws[1], h, "QC rule (non-AI)", "unexplained uptake;\nindeterminate; no lesion")
+    node(xs[2], yR, cws[2], h, "(5) AI model 2: MedGemma 2", "zero-shot; MIPs with AI contours\nM1 images; M2 + measurements;\nM3 + QC findings")
+    node(xs[3], yR, cws[3], h, "Review output", "accept / flag per tracer;\nwritten report")
+    node(xs[4], yR, cws[4], h, "Review evaluation", "flags vs discordant patients;\nreport vs its inputs")
+    arrow(cv, (xs[1] + cws[1], yR + h / 2), (xs[2], yR + h / 2))  # QC findings -> MedGemma (M3)
+    arrow(cv, (xs[2] + cws[2], yR + h / 2), (xs[3], yR + h / 2))  # MedGemma -> output
+    arrow(cv, (xs[3] + cws[3], yR + h / 2), (xs[4], yR + h / 2))  # output -> evaluation
+    arrow(cv, (mid(1), yA), (mid(1), yR + h))  # AI outlines -> QC rule
+    arrow(cv, (mid(2), yA), (mid(2), yR + h))  # measurements and results -> MedGemma
+    cv.text(mid(2) + 0.05, (yA + yR + h) / 2, "MIPs, measurements,\ncriterion results", fontsize=6, color=DARK, va="center", linespacing=1.1)
+    arrow(cv, (mid(4), yA), (mid(4), yR + h))  # discordance defines the review target
+    cv.text(mid(4) + 0.05, (yA + yR + h) / 2, "discordant patients\n= review target", fontsize=6, color=DARK, va="center", linespacing=1.1)
     # ---- key to the frame styles ----
-    yk = yC - 0.2
+    yk = yR - 0.2
     cv.plot([0, 0.3], [yk, yk], color=DARK, lw=0.6)  # solid sample
     cv.text(0.36, yk, "automated pipeline (no expert input)", fontsize=6.1, color=DARK, va="center")
     cv.plot([2.45, 2.75], [yk, yk], color=GREY, lw=0.6, ls=dash)  # dashed sample
-    cv.text(2.81, yk, "expert-outline arm (evaluation only); a comparator, not ground truth for selectability",
-            fontsize=6.1, color=DARK, va="center")
+    cv.text(2.81, yk, "expert-outline arm (evaluation only); a comparator, not ground truth", fontsize=6.1, color=DARK, va="center")
     # b: disease burden (expert outlines)
     b = axes_in(fig, 0.42, 0.33, 2.95, 1.15)
     bins = np.linspace(-1, 4, 26)  # log10 mL bins
@@ -685,11 +678,11 @@ def fig1():
     # c: expert eligibility
     c = axes_in(fig, 4.4, 0.33, 2.6, 1.15)
     ne = [sum(exp[p][r] == "eligible" for p in exp) for r in RULES]
-    c.barh(range(3), ne, color=DARK, height=0.55, label="Eligible"); c.barh(range(3), [100 - x for x in ne], left=ne, color=LIGHT, height=0.55, label="Not eligible")
+    c.barh(range(3), ne, color=DARK, height=0.55, label="Criterion met"); c.barh(range(3), [100 - x for x in ne], left=ne, color=LIGHT, height=0.55, label="Not met")
     for i, x in enumerate(ne):
         c.text(x / 2, i, str(x), ha="center", va="center", color="white", fontsize=6.5)  # eligible count
         c.text(x + (100 - x) / 2, i, str(100 - x), ha="center", va="center", fontsize=6.5)  # not eligible count
-    c.set_yticks(range(3), list(RULES.values())); c.invert_yaxis(); c.set_xlim(0, 100); c.set_xlabel("Patients, expert-outline outputs (n)")
+    c.set_yticks(range(3), list(RULES.values())); c.invert_yaxis(); c.set_xlim(0, 100); c.set_xlabel("Patients, criterion met on expert outlines (n)")
     c.tick_params(axis="y", length=0)
     c.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, borderaxespad=0.1)
     place_letters(fig, [[(b, "b"), (c, "c")]])
@@ -697,18 +690,26 @@ def fig1():
 
 
 # ==================================================== Fig 3: segmentation ====================================================
-def fig2():
-    """Fig 3 (segmentation): a Dice before/after harmonisation; b detection by lesion size; c volume agreement;
-    d anatomical location of the extra (unmatched) AI regions.
+def fig2(part: str = "main"):
+    """Segmentation figure, drawn as two figures so the main text carries only four panels.
 
+    main (Fig. 4, fig3_test1_segmentation.png): Dice before/after harmonisation; detection by lesion size;
+        Bland-Altman of FDG+/PSMA- volume; false-positive volume by anatomical site.
+    supp (Supplementary Fig. S1, figS1_segmentation_supp.png): total volume scatter; Bland-Altman of PSMA and FDG
+        total volume; Bland-Altman of patient SUVmax.
+
+    Args:
+        part: "main" or "supp".
     Returns:
-        None (writes fig3_test1_segmentation.png).
+        None (writes the PNG).
     """
-    fig = plt.figure(figsize=(W, 4.15))  # two rows: a-d (overlap, detection, volume, extras), e-h (Bland-Altman)
-    a = axes_in(fig, 0.38, 2.55, 1.25, 1.45)
-    b = axes_in(fig, 2.08, 2.55, 1.3, 1.45)
-    c = axes_in(fig, 3.88, 2.55, 1.3, 1.45)
-    d = axes_in(fig, 6.05, 2.55, 1.0, 1.45)
+    fig = plt.figure(figsize=(W, 2.15))  # one row of four panels
+    junk = plt.figure()  # panels not shown in this part are drawn here and discarded (keeps one drawing path)
+    pos = ({"a": (0.38, 0.42, 1.25, 1.45), "b": (2.08, 0.42, 1.3, 1.45), "g": (3.88, 0.42, 1.3, 1.45), "d": (6.05, 0.42, 1.0, 1.45)}
+           if part == "main" else
+           {"c": (0.45, 0.42, 1.3, 1.45), "e": (2.2, 0.42, 1.3, 1.45), "f": (3.95, 0.42, 1.3, 1.45), "h": (5.7, 0.42, 1.3, 1.45)})
+    ax_for = lambda k: axes_in(fig, *pos[k]) if k in pos else junk.add_axes([0.1, 0.1, 0.8, 0.8])  # real or discarded axes
+    a, b, c, d = ax_for("a"), ax_for("b"), ax_for("c"), ax_for("d")
     rng = np.random.default_rng(42)  # jitter seed (AGENTS.md rule 7)
     for j, tr in enumerate(["PSMA", "FDG"]):
         r, h = disc[f"dice_raw_{tr}"], disc[f"dice_harm_{tr}"]
@@ -755,10 +756,12 @@ def fig2():
     fo = pd.read_csv("docs/fp_by_organ.csv"); fo = fo[(fo.FDG + fo.PSMA) > 0].copy()
     fo["region"] = fo.region.str.replace(r"outside TS organs.*", "Soft tissue/nodes", regex=True).str.capitalize()
     fo = fo.assign(tot=fo.FDG + fo.PSMA).sort_values("tot", ascending=True)
-    d.barh(fo.region, fo.PSMA, color=C["psma"], height=0.6, label="PSMA"); d.barh(fo.region, fo.FDG, left=fo.PSMA, color=C["fdg"], height=0.6, label="FDG")
-    d.set_xlabel("Extra AI regions (n)"); d.legend(loc="lower right"); d.tick_params(axis="y", length=0)
+    yy = np.arange(len(fo))  # one row per region; PSMA and FDG side by side (each tracer sums to 100%, so not stacked)
+    d.barh(yy + 0.2, fo.PSMA, color=C["psma"], height=0.38, label="PSMA"); d.barh(yy - 0.2, fo.FDG, color=C["fdg"], height=0.38, label="FDG")
+    d.set_yticks(yy, fo.region)
+    d.set_xlabel("Share of false-positive volume (%)"); d.legend(loc="lower right"); d.tick_params(axis="y", length=0)
     # e-h: Bland-Altman plots (same formulas as scripts/evaluation/paper_metrics.py: bias = mean difference, LoA = bias +/- 1.96 SD)
-    ba = [axes_in(fig, 0.45 + k * 1.75, 0.42, 1.3, 1.45) for k in range(4)]  # four equal panels, bottom row
+    ba = [ax_for("e"), ax_for("f"), ax_for("g"), ax_for("h")]  # Bland-Altman panels: PSMA, FDG, FDG+/PSMA-, SUVmax
 
     def ba_lines(ax, dd, col, log_scale, ls="--"):
         """Draw bias (solid) and 95% limits of agreement (dashed) for differences dd.
@@ -816,8 +819,13 @@ def fig2():
     ax.yaxis.set_major_locator(FixedLocator([0.25, 0.5, 1, 2, 4])); ax.yaxis.set_major_formatter(FuncFormatter(lambda u, _p: f"{u:g}"))
     ax.set_ylim(0.15, 6); ax.set_xlim(3, 200)
     ax.set_xlabel("Mean SUVmax (g/mL, geometric)"); ax.set_ylabel("AI / expert SUVmax"); ax.legend(loc="lower right", markerscale=1.5)  # lower right is free of points
-    place_letters(fig, [[(a, "a"), (b, "b"), (c, "c"), (d, "d")], [(ba[0], "e"), (ba[1], "f"), (ba[2], "g"), (ba[3], "h")]])
-    save(fig, "fig3_test1_segmentation")
+    plt.close(junk)  # discard the panels of the other part
+    if part == "main":
+        place_letters(fig, [[(a, "a"), (b, "b"), (ba[2], "c"), (d, "d")]])
+        save(fig, "fig3_test1_segmentation")
+    else:
+        place_letters(fig, [[(c, "a"), (ba[0], "b"), (ba[1], "c"), (ba[3], "d")]])
+        save(fig, "figS1_segmentation_supp")
 
 
 # ==================================================== Fig 5: eligibility decisions ====================================================
@@ -844,20 +852,20 @@ def fig3():
                 dark = base is not None and base != LIGHT  # white text on the accent and dark-grey cells
                 ax.text(j + 0.5, i + 0.5, m[i, j], ha="center", va="center", fontsize=7.5, color="white" if dark else INK)
         ax.set_xlim(0, 3); ax.set_ylim(2, 0)
-        ax.set_xticks([0.5, 1.5, 2.5], ["Eligible", "Not\neligible", "Indeter-\nminate"])
-        ax.set_yticks([0.5, 1.5], ["Eligible", "Not\neligible"] if k == 0 else ["", ""]); ax.tick_params(length=0)
-        ax.spines[:].set_visible(False); ax.set_title(name, fontsize=7, fontweight="bold"); ax.set_xlabel("AI-outline output")
+        ax.set_xticks([0.5, 1.5, 2.5], ["Met", "Not met", "Indeter-\nminate"])
+        ax.set_yticks([0.5, 1.5], ["Met", "Not met"] if k == 0 else ["", ""]); ax.tick_params(length=0)
+        ax.spines[:].set_visible(False); ax.set_title(name, fontsize=7, fontweight="bold"); ax.set_xlabel("AI outlines")
         if k == 0:
-            ax.set_ylabel("Expert-outline output")
+            ax.set_ylabel("Expert outlines")
     lh = [Rectangle((0, 0), 1, 1, fc=c_, ec="none") for c_ in (LIGHT, C["excl"], C["incl"])]  # matrix legend
-    fig.legend(lh, ["Same output", "Negative only on AI outlines", "Positive only on AI outlines"], loc="upper right",
+    fig.legend(lh, ["Same result", "Negative only on AI outlines", "Positive only on AI outlines"], loc="upper right",
                bbox_to_anchor=(1.0, 1.0), ncol=3, fontsize=6.5)  # one legend for panels a-c
     # b: discordant volume scatter
-    b = axes_in(fig, 0.5, 0.42, 1.65, 1.6)
+    b = axes_in(fig, 0.9, 0.42, 2.2, 1.6)  # wider now that the filter panel is gone
     x, y = disc["expert_discordant_ml_m10"].clip(lower=0.01), disc["harm_discordant_ml_m10"].clip(lower=0.01)
     fl = np.array([exp[p]["FDG_screen"] != ai[p]["FDG_screen"] and ai[p]["FDG_screen"] != "indeterminate" for p in disc.index])
     b.axhline(1, color=GREY, lw=0.6, ls="--", zorder=0); b.axvline(1, color=GREY, lw=0.6, ls="--", zorder=0)  # 1 mL cut-off
-    b.scatter(x[~fl], y[~fl], s=4, color="#b3b3b3", lw=0, label="Same output")
+    b.scatter(x[~fl], y[~fl], s=4, color="#b3b3b3", lw=0, label="Same result")
     exc = fl & (x < 1).values; b.scatter(x[exc], y[exc], s=8, color=C["excl"], lw=0, label="Negative only on AI")
     inc = fl & (x >= 1).values; b.scatter(x[inc], y[inc], s=9, color=C["incl"], lw=0, marker="^", label="Positive only on AI")
     b.set_xscale("log"); b.set_yscale("log"); clean_ticks(b)
@@ -869,7 +877,7 @@ def fig3():
     b.set_xlabel("Expert FDG+/PSMA− volume (mL)"); b.set_ylabel("AI FDG+/PSMA− volume (mL)")
     b.text(0.98, 0.02, "FDG screen", transform=b.transAxes, ha="right", va="bottom", fontsize=6.3, color=DARK)
     # c: ablation of extra regions
-    c = axes_in(fig, 2.78, 0.42, 1.75, 1.6)
+    c = plt.figure().add_axes([0.1, 0.1, 0.8, 0.8])  # idealised-filter panel now reported in Supplementary Table S1 only (discarded)
     n = pd.read_csv("docs/noextra_ablation.csv"); n = n[(n.margin_mm == 10) & (n.cut_ml == 1.0)].set_index(["rule", "source"])
     rows = [("VISION", "harm"), ("VISION", "harm_nx"), ("FDG_screen", "harm"), ("FDG_screen", "harm_nx")]
     ex = [n.loc[r, "flips_to_ineligible"] for r in rows]; inn = [n.loc[r, "flips_to_eligible"] for r in rows]
@@ -877,7 +885,7 @@ def fig3():
     c.bar(xs - 0.18, ex, 0.34, color=C["excl"], label="Negative only on AI"); c.bar(xs + 0.18, inn, 0.34, color=C["incl"], label="Positive only on AI")
     for xx, u, v in zip(xs, ex, inn):
         c.text(xx - 0.18, u + 0.3, u, ha="center", fontsize=6); c.text(xx + 0.18, v + 0.3, v, ha="center", fontsize=6)
-    c.set_xticks(xs, ["AI", "AI, extras\nremoved", "AI", "AI, extras\nremoved"], fontsize=6.2)
+    c.set_xticks(xs, ["Model", "False positives\nremoved", "Model", "False positives\nremoved"], fontsize=6.2)
     for xc, t in [(0.5, "VISION"), (2.9, "FDG screen")]:
         c.text(xc, -0.2, t, transform=c.get_xaxis_transform(), ha="center", va="top", fontsize=6.6, fontweight="bold")  # group label
     c.set_ylabel("Patients (n)"); c.set_ylim(0, 21); c.set_xlim(-0.5, 3.9)
@@ -887,7 +895,7 @@ def fig3():
     bx = fit_box([e_im[0], a_im[0]], tw, th)
     ds = []
     for j, ((img, org), t) in enumerate([(e_im, "Expert"), (a_im, "AI")]):
-        ax = axes_in(fig, 4.92 + j * (tw + 0.03), 0.1, tw, th); x0, y0 = tile(ax, img, bx); ds.append(ax)
+        ax = axes_in(fig, 3.75 + j * (tw + 0.03), 0.1, tw, th); x0, y0 = tile(ax, img, bx); ds.append(ax)
         lab_in(ax, "FDG", fs=6.3); lab_in(ax, t, "bl", fs=6.3)
         v = disc.loc["train_0033", "expert_discordant_ml_m10" if t == "Expert" else "harm_discordant_ml_m10"]
         lab_in(ax, f"FDG+/PSMA−\n{v:.1f} mL", "br", fs=5.8)
@@ -896,7 +904,7 @@ def fig3():
             ax.annotate("", xy=(fx + 12, fy + 4), xytext=(fx + 75, fy + 55),
                         arrowprops=dict(arrowstyle="-|>", color="white", lw=0.7, mutation_scale=5, shrinkA=0, shrinkB=0))
     lab_in(ds[0], "Case C", "tr", fs=6.3)
-    place_letters(fig, [[(mats[0], "a")], [(b, "b"), (c, "c"), (ds[0], "d")]])
+    place_letters(fig, [[(mats[0], "a")], [(b, "b"), (ds[0], "c")]])
     credit(fig)  # panel d shows DEEP-PSMA MIPs
     save(fig, "fig5_test1_decisions")
 
@@ -1158,5 +1166,5 @@ def tables():
 
 
 if __name__ == "__main__":
-    graphical_abstract(); fig_pipeline(); fig_cases(); fig1(); fig2(); fig3(); fig4(); fig_medgemma_cases(); fig5()
+    graphical_abstract(); fig_pipeline(); fig_cases(); fig1(); fig2("main"); fig2("supp"); fig3(); fig4(); fig_medgemma_cases(); fig5()
     print(json.dumps(tables(), indent=1, ensure_ascii=False))

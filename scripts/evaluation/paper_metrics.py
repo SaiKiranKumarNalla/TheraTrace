@@ -33,7 +33,7 @@ log = get_logger(__name__, "paper_metrics")  # logs/paper_metrics.log plus conso
 SEED = 42  # bootstrap seed (AGENTS.md rule 7)
 N_BOOT = 2000  # bootstrap resamples; enough for stable 2.5/97.5 percentiles
 RULES = ["TheraP", "VISION", "FDG_screen"]  # rule identifiers as stored in the traces
-CHECKER_SAMPLE = (9, 12)  # confirmed / sampled checker errors, recorded in ERRORS.md (random sample, seed 7)
+CHECKER_SAMPLE = (27, 37)  # confirmed / all flagged checker errors in the 100 full reports (full manual audit)
 
 
 # ------------------------------------------------------------------ generic statistics ------------------------------------------------------------------
@@ -202,6 +202,25 @@ def segmentation(D):
         unm = lambda g: g.status == "extra"  # an AI component with no overlap with any expert lesion
         r["unmatched_ai"] = {**boot(pooled(ga, lambda g: g.vol_ml >= 0, unm), len(pts)),
                              "k": int(unm(a).sum()), "n": int(len(a))}
+        # false positives per patient: model regions with no expert overlap (count, volume in mL), zero if none;
+        # harmonised outlines keep the original keys, raw model output gets the prefix "raw_"
+        for src, pre in (("harm", ""), ("raw", "raw_")):
+            gs = {p: g for p, g in les[(les.source == src) & (les.tracer == tr)].groupby("patient")}  # model lesions
+            fp_n = np.array([int(unm(gs[p]).sum()) if p in gs else 0 for p in pts])  # false-positive lesions per patient
+            fp_ml = np.array([float(gs[p].vol_ml[unm(gs[p])].sum()) if p in gs else 0.0 for p in pts])  # their volume (mL)
+            ai_ml = np.array([float(gs[p].vol_ml.sum()) if p in gs else 0.0 for p in pts])  # all model volume (mL)
+            n_all = int(sum(len(g) for g in gs.values()))  # model lesions, pooled
+            r[f"{pre}fp_lesion_share"] = {**boot(pooled(gs, lambda g: g.vol_ml >= 0, unm), len(pts)),
+                                          "k": int(fp_n.sum()), "n": n_all}  # pooled share of model lesions
+            r[f"{pre}fp_patients"] = wilson(int((fp_n > 0).sum()), len(pts))  # patients with >= 1 false positive
+            r[f"{pre}fp_lesions_per_patient"] = {"median": float(np.median(fp_n)), "q1": float(np.percentile(fp_n, 25)),
+                                                 "q3": float(np.percentile(fp_n, 75)), "max": int(fp_n.max()),
+                                                 "mean": boot(lambda i, x=fp_n: x[i].mean(), len(pts))}
+            r[f"{pre}fp_volume_ml"] = {"median": round(float(np.median(fp_ml)), 2),
+                                       "q1": round(float(np.percentile(fp_ml, 25)), 2),
+                                       "q3": round(float(np.percentile(fp_ml, 75)), 2), "max": round(float(fp_ml.max()), 1),
+                                       "mean": boot(lambda i, x=fp_ml: x[i].mean(), len(pts))}  # mL per patient
+            r[f"{pre}fp_volume_fraction"] = boot(lambda i, x=fp_ml, y=ai_ml: x[i].sum() / max(y[i].sum(), 1e-9), len(pts))
         ex, ah = disc[f"expert_{tr.lower()}_ttb_ml"].to_numpy(), disc[f"harm_{tr.lower()}_ttb_ml"].to_numpy()  # mL
         r["ttb_spearman"] = boot(lambda i: sps.spearmanr(ex[i], ah[i])[0], len(ex))  # rank correlation, total volume
         r["ttb_bland_altman"] = bland_altman(ah, ex, log_scale=True)  # skewed volumes: ratio scale
@@ -366,31 +385,82 @@ def reports(D):
 
 
 # ------------------------------------------------------------------ robustness (pass-through) ------------------------------------------------------------------
-def robustness():
-    """Collect existing robustness analyses (no recomputation), labelled by source file.
+def robustness(D):
+    """Collect robustness analyses, recomputing registration-margin and TheraP-target rows on unified rules v2.1.
 
+    Args:
+        D: output of load() (used for v2.1 registration-margin and TheraP-definition sensitivity).
     Returns:
-        dict with registration-margin agreement (rules v2.0), FDG+/PSMA- volume agreement by margin,
-        well-registered subsets, and TheraP measurable-lesion definitions (harmonised outlines only).
+        dict with registration-margin agreement (v2.1), FDG+/PSMA- volume agreement by margin,
+        well-registered subsets, TheraP measurable-lesion definitions (v2.1), raw vs harmonised kappa,
+        and oracle filter ablation.
     """
-    ea = pd.read_csv("docs/eligibility_agreement.csv")  # rule agreement by cut-off and margin
-    ea = ea[(ea.source == "harm") & (ea.cut_ml == 1.0)]  # harmonised outlines, 1 mL cut-off
+    exp_full = {c["patient"]: c for c in map(json.loads, open("drive_sync/cases/cases_v3.jsonl")) if c["source"] == "expert"}  # v2.1 expert cases
+    pipe = D["pipe"]  # v2.1 AI cases
+    pts = sorted(exp_full)  # fixed 100-patient order
+    # Registration-margin agreement (5, 10, 15 mm) on unified rules v2.1
+    margin_v21 = []
+    for mm in [5, 10, 15]:
+        key = f"discordant_ml_m{mm}"  # per-patient FDG+/PSMA- volume at this margin (mL)
+        for rule in ["FDG_screen", "TheraP"]:
+            e_vec, a_vec = [], []
+            for p in pts:
+                em, am = exp_full[p]["measurements"], pipe[p]["case"]["measurements"]
+                if rule == "FDG_screen":
+                    e_dec = "eligible" if em[key] < 1.0 else "ineligible"
+                    a_dec = "indeterminate" if am["fdg_n_lesions"] == 0 else ("eligible" if am[key] < 1.0 else "ineligible")
+                else:
+                    el = [l for l in exp_full[p]["psma_lesions"] if l["therap_target"]]
+                    al = [l for l in pipe[p]["case"]["psma_lesions"] if l["therap_target"]]
+                    e_ok = bool(el) and em["psma_suvmax"] >= 20 and min(l["suv_max"] for l in el) >= 10 and em[key] < 1.0
+                    a_psma = bool(al) and am["psma_suvmax"] >= 20 and min(l["suv_max"] for l in al) >= 10
+                    e_dec = "eligible" if e_ok else "ineligible"
+                    a_dec = "indeterminate" if (am["fdg_n_lesions"] == 0 and a_psma) else ("eligible" if (a_psma and am[key] < 1.0) else "ineligible")
+                e_vec.append(e_dec); a_vec.append(a_dec)
+            det = [i for i, a in enumerate(a_vec) if a != "indeterminate"]  # determinate AI outputs for binary kappa
+            k_val = kappa([e_vec[i] for i in det], [a_vec[i] for i in det])
+            margin_v21.append({"rule": rule, "margin_mm": mm, "agreement": round(sum(e == a for e, a in zip(e_vec, a_vec)) / len(pts), 4),
+                               "kappa": round(float(k_val), 3),
+                               "flips_to_ineligible": sum(e == "eligible" and a == "ineligible" for e, a in zip(e_vec, a_vec)),
+                               "flips_to_eligible": sum(e == "ineligible" and a == "eligible" for e, a in zip(e_vec, a_vec))})
+    # TheraP target-lesion definitions on unified rules v2.1 (matching Table 3's 30 expert-eligible and kappa 0.57)
+    th_v21 = []
+    for defn, sel in [
+        ("all >=0.5 mL", lambda x: [l for l in x if l["vol_ml"] >= 0.5]),
+        ("all >=10 mm", lambda x: [l for l in x if l["long_axis_mm"] >= 10.0]),
+        ("<=5 targets >=10 mm (main)", lambda x: [l for l in x if l["therap_target"]]),
+    ]:
+        e_vec, a_vec = [], []
+        for p in pts:
+            em, am = exp_full[p]["measurements"], pipe[p]["case"]["measurements"]
+            el, al = sel(exp_full[p]["psma_lesions"]), sel(pipe[p]["case"]["psma_lesions"])
+            e_ok = bool(el) and em["psma_suvmax"] >= 20 and min(l["suv_max"] for l in el) >= 10 and em["discordant_ml_m10"] < 1.0
+            a_psma = bool(al) and am["psma_suvmax"] >= 20 and min(l["suv_max"] for l in al) >= 10
+            e_vec.append("eligible" if e_ok else "ineligible")
+            a_vec.append("indeterminate" if (am["fdg_n_lesions"] == 0 and a_psma) else ("eligible" if (a_psma and am["discordant_ml_m10"] < 1.0) else "ineligible"))
+        det = [i for i, a in enumerate(a_vec) if a != "indeterminate"]
+        k_val = kappa([e_vec[i] for i in det], [a_vec[i] for i in det])
+        th_v21.append({"definition": defn, "source": "harm",
+                       "n_expert_eligible": sum(e == "eligible" for e in e_vec),
+                       "n_model_eligible": sum(a == "eligible" for a in a_vec),
+                       "agreement": round(sum(e == a for e, a in zip(e_vec, a_vec)) / len(pts), 4),
+                       "kappa": round(float(k_val), 3)})
     dv = pd.read_csv("docs/discordant_volume_agreement.csv")  # FDG+/PSMA- volume agreement by margin
     rs = pd.read_csv("docs/registration_sensitivity.csv")  # subsets by registration quality
-    th = pd.read_csv("docs/therap_measurable_sensitivity.csv")  # TheraP measurable-lesion definitions
-    ct = pd.read_csv("docs/ci_table.csv")  # raw vs harmonised kappa (rules v2.0, bootstrap seed 0)
+    ct = pd.read_csv("docs/ci_table.csv")  # raw vs harmonised kappa (binary v2.0, bootstrap seed 0)
     ct = ct[ct.metric.str.startswith("kappa_")]  # kappa rows only
     nx = pd.read_csv("docs/noextra_ablation.csv")  # oracle removal of AI regions without expert match
-    nx = nx[(nx.margin_mm == 10) & (nx.cut_ml == 1.0) & nx.rule.isin(["VISION", "FDG_screen"])  # main setting; TheraP
-            & nx.source.isin(["harm", "harm_nx"])]  # rows there use a different measurable-lesion definition
-    return {"margin_agreement": ea[["rule", "margin_mm", "agreement", "kappa", "flips_to_ineligible", "flips_to_eligible"]].to_dict("records"),
+    nx = nx[(nx.margin_mm == 10) & (nx.cut_ml == 1.0) & nx.rule.isin(["VISION", "FDG_screen"])
+            & nx.source.isin(["harm", "harm_nx"])]
+    return {"margin_agreement": margin_v21,
             "margin_volume": dv[dv.source == "harm"].to_dict("records"),
             "registration_subsets": rs.to_dict("records"),
-            "therap_definitions": th[th.source == "harm"].to_dict("records"),
+            "therap_definitions": th_v21,
             "raw_vs_harm_kappa": ct.to_dict("records"),
             "oracle_filter": nx[["rule", "source", "agreement", "kappa", "flips_to_ineligible", "flips_to_eligible"]].to_dict("records"),
-            "sources": ["docs/eligibility_agreement.csv", "docs/discordant_volume_agreement.csv", "docs/registration_sensitivity.csv",
-                        "docs/therap_measurable_sensitivity.csv", "docs/ci_table.csv", "docs/noextra_ablation.csv"]}
+            "sources": ["drive_sync/cases/cases_v3.jsonl", "drive_sync/cases/pipeline.jsonl",
+                        "docs/discordant_volume_agreement.csv", "docs/registration_sensitivity.csv",
+                        "docs/ci_table.csv", "docs/noextra_ablation.csv"]}
 
 
 # ------------------------------------------------------------------ markdown ------------------------------------------------------------------
@@ -468,7 +538,7 @@ def main():
     """
     D = load()  # read inputs once
     M = {"segmentation": segmentation(D), "rule_outputs": rule_outputs(D), "triggers": triggers(D),
-         "reports": reports(D), "robustness": robustness(), "seed": SEED, "n_boot": N_BOOT}
+         "reports": reports(D), "robustness": robustness(D), "seed": SEED, "n_boot": N_BOOT}
     json.dump(M, open("docs/paper_metrics.json", "w"), indent=1, default=float)  # machine-readable
     open("docs/paper_metrics.md", "w").write(markdown(M))  # human-readable
     log.info("wrote docs/paper_metrics.json and docs/paper_metrics.md")

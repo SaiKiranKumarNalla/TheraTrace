@@ -55,6 +55,96 @@
     "k": 223,
     "n": 5457
    },
+   "fp_lesion_share": {
+    "point": 0.0409,
+    "lo": 0.0332,
+    "hi": 0.05,
+    "n_valid": 2000,
+    "k": 223,
+    "n": 5457
+   },
+   "fp_patients": {
+    "k": 75,
+    "n": 100,
+    "p": 0.75,
+    "lo": 0.657,
+    "hi": 0.8245
+   },
+   "fp_lesions_per_patient": {
+    "median": 2.0,
+    "q1": 0.75,
+    "q3": 3.0,
+    "max": 10,
+    "mean": {
+     "point": 2.23,
+     "lo": 1.83,
+     "hi": 2.63,
+     "n_valid": 2000
+    }
+   },
+   "fp_volume_ml": {
+    "median": 2.68,
+    "q1": 0.1,
+    "q3": 5.33,
+    "max": 29.2,
+    "mean": {
+     "point": 4.3789,
+     "lo": 3.3133,
+     "hi": 5.614,
+     "n_valid": 2000
+    }
+   },
+   "fp_volume_fraction": {
+    "point": 0.0061,
+    "lo": 0.0044,
+    "hi": 0.0082,
+    "n_valid": 2000
+   },
+   "raw_fp_lesion_share": {
+    "point": 0.044,
+    "lo": 0.0352,
+    "hi": 0.0546,
+    "n_valid": 2000,
+    "k": 310,
+    "n": 7048
+   },
+   "raw_fp_patients": {
+    "k": 79,
+    "n": 100,
+    "p": 0.79,
+    "lo": 0.7002,
+    "hi": 0.8583
+   },
+   "raw_fp_lesions_per_patient": {
+    "median": 2.0,
+    "q1": 1.0,
+    "q3": 4.0,
+    "max": 14,
+    "mean": {
+     "point": 3.1,
+     "lo": 2.52,
+     "hi": 3.7,
+     "n_valid": 2000
+    }
+   },
+   "raw_fp_volume_ml": {
+    "median": 1.41,
+    "q1": 0.23,
+    "q3": 2.71,
+    "max": 10.4,
+    "mean": {
+     "point": 2.0124,
+     "lo": 1.5957,
+     "hi": 2.4509,
+     "n_valid": 2000
+    }
+   },
+   "raw_fp_volume_fraction": {
+    "point": 0.0059,
+    "lo": 0.0045,
+    "hi": 0.0078,
+    "n_valid": 2000
+   },
    "ttb_spearman": {
     "point": 0.9878,
     "lo": 0.9692,
@@ -185,6 +275,96 @@
     "n_valid": 2000,
     "k": 155,
     "n": 2361
+   },
+   "fp_lesion_share": {
+    "point": 0.0657,
+    "lo": 0.0507,
+    "hi": 0.0863,
+    "n_valid": 2000,
+    "k": 155,
+    "n": 2361
+   },
+   "fp_patients": {
+    "k": 67,
+    "n": 100,
+    "p": 0.67,
+    "lo": 0.5731,
+    "hi": 0.7544
+   },
+   "fp_lesions_per_patient": {
+    "median": 1.0,
+    "q1": 0.0,
+    "q3": 2.0,
+    "max": 7,
+    "mean": {
+     "point": 1.55,
+     "lo": 1.23,
+     "hi": 1.8802,
+     "n_valid": 2000
+    }
+   },
+   "fp_volume_ml": {
+    "median": 0.74,
+    "q1": 0.0,
+    "q3": 2.67,
+    "max": 43.2,
+    "mean": {
+     "point": 2.9472,
+     "lo": 1.8589,
+     "hi": 4.3036,
+     "n_valid": 2000
+    }
+   },
+   "fp_volume_fraction": {
+    "point": 0.0135,
+    "lo": 0.0081,
+    "hi": 0.0231,
+    "n_valid": 2000
+   },
+   "raw_fp_lesion_share": {
+    "point": 0.1356,
+    "lo": 0.0923,
+    "hi": 0.1966,
+    "n_valid": 2000,
+    "k": 348,
+    "n": 2567
+   },
+   "raw_fp_patients": {
+    "k": 71,
+    "n": 100,
+    "p": 0.71,
+    "lo": 0.6146,
+    "hi": 0.7899
+   },
+   "raw_fp_lesions_per_patient": {
+    "median": 2.0,
+    "q1": 0.0,
+    "q3": 4.0,
+    "max": 58,
+    "mean": {
+     "point": 3.48,
+     "lo": 2.36,
+     "hi": 5.0002,
+     "n_valid": 2000
+    }
+   },
+   "raw_fp_volume_ml": {
+    "median": 1.03,
+    "q1": 0.0,
+    "q3": 3.52,
+    "max": 54.7,
+    "mean": {
+     "point": 3.6094,
+     "lo": 2.2338,
+     "hi": 5.4276,
+     "n_valid": 2000
+    }
+   },
+   "raw_fp_volume_fraction": {
+    "point": 0.0186,
+    "lo": 0.0113,
+    "hi": 0.0293,
+    "n_valid": 2000
    },
    "ttb_spearman": {
     "point": 0.928,
@@ -1417,86 +1597,62 @@
    "hi": 1.0
   },
   "checker_precision": {
-   "k": 9,
-   "n": 12,
-   "p": 0.75,
-   "lo": 0.4677,
-   "hi": 0.9111
+   "k": 27,
+   "n": 37,
+   "p": 0.7297,
+   "lo": 0.5702,
+   "hi": 0.846
   }
  },
  "robustness": {
   "margin_agreement": [
    {
-    "rule": "TheraP",
+    "rule": "FDG_screen",
     "margin_mm": 5,
-    "agreement": 0.9,
-    "kappa": 0.558,
-    "flips_to_ineligible": 4,
-    "flips_to_eligible": 6
+    "agreement": 0.82,
+    "kappa": 0.455,
+    "flips_to_ineligible": 10,
+    "flips_to_eligible": 5
    },
    {
-    "rule": "VISION",
+    "rule": "TheraP",
     "margin_mm": 5,
-    "agreement": 0.85,
-    "kappa": 0.689,
-    "flips_to_ineligible": 6,
-    "flips_to_eligible": 9
+    "agreement": 0.88,
+    "kappa": 0.525,
+    "flips_to_ineligible": 5,
+    "flips_to_eligible": 5
    },
    {
     "rule": "FDG_screen",
-    "margin_mm": 5,
-    "agreement": 0.84,
-    "kappa": 0.482,
-    "flips_to_ineligible": 10,
-    "flips_to_eligible": 6
+    "margin_mm": 10,
+    "agreement": 0.74,
+    "kappa": 0.493,
+    "flips_to_ineligible": 18,
+    "flips_to_eligible": 5
    },
    {
     "rule": "TheraP",
     "margin_mm": 10,
     "agreement": 0.82,
-    "kappa": 0.521,
-    "flips_to_ineligible": 11,
-    "flips_to_eligible": 7
-   },
-   {
-    "rule": "VISION",
-    "margin_mm": 10,
-    "agreement": 0.85,
-    "kappa": 0.689,
-    "flips_to_ineligible": 6,
-    "flips_to_eligible": 9
+    "kappa": 0.574,
+    "flips_to_ineligible": 12,
+    "flips_to_eligible": 4
    },
    {
     "rule": "FDG_screen",
-    "margin_mm": 10,
-    "agreement": 0.76,
-    "kappa": 0.493,
-    "flips_to_ineligible": 18,
-    "flips_to_eligible": 6
+    "margin_mm": 15,
+    "agreement": 0.7,
+    "kappa": 0.464,
+    "flips_to_ineligible": 23,
+    "flips_to_eligible": 4
    },
    {
     "rule": "TheraP",
     "margin_mm": 15,
     "agreement": 0.8,
-    "kappa": 0.558,
-    "flips_to_ineligible": 14,
-    "flips_to_eligible": 6
-   },
-   {
-    "rule": "VISION",
-    "margin_mm": 15,
-    "agreement": 0.85,
-    "kappa": 0.689,
-    "flips_to_ineligible": 6,
-    "flips_to_eligible": 9
-   },
-   {
-    "rule": "FDG_screen",
-    "margin_mm": 15,
-    "agreement": 0.72,
-    "kappa": 0.458,
-    "flips_to_ineligible": 23,
-    "flips_to_eligible": 5
+    "kappa": 0.601,
+    "flips_to_ineligible": 15,
+    "flips_to_eligible": 3
    }
   ],
   "margin_volume": [
@@ -1609,26 +1765,26 @@
    {
     "definition": "all >=0.5 mL",
     "source": "harm",
-    "n_expert_eligible": 5,
+    "n_expert_eligible": 4,
     "n_model_eligible": 2,
-    "agreement": 0.95,
-    "kappa": 0.26
+    "agreement": 0.96,
+    "kappa": 0.315
    },
    {
     "definition": "all >=10 mm",
     "source": "harm",
     "n_expert_eligible": 2,
-    "n_model_eligible": 3,
+    "n_model_eligible": 2,
     "agreement": 0.97,
-    "kappa": 0.39
+    "kappa": 0.49
    },
    {
-    "definition": "<=5 targets >=10 mm (RECIST-like)",
+    "definition": "<=5 targets >=10 mm (main)",
     "source": "harm",
-    "n_expert_eligible": 27,
-    "n_model_eligible": 23,
+    "n_expert_eligible": 30,
+    "n_model_eligible": 21,
     "agreement": 0.82,
-    "kappa": 0.52
+    "kappa": 0.574
    }
   ],
   "raw_vs_harm_kappa": [
@@ -1710,10 +1866,10 @@
    }
   ],
   "sources": [
-   "docs/eligibility_agreement.csv",
+   "drive_sync/cases/cases_v3.jsonl",
+   "drive_sync/cases/pipeline.jsonl",
    "docs/discordant_volume_agreement.csv",
    "docs/registration_sensitivity.csv",
-   "docs/therap_measurable_sensitivity.csv",
    "docs/ci_table.csv",
    "docs/noextra_ablation.csv"
   ]
