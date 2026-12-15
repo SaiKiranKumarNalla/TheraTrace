@@ -174,3 +174,8 @@ Notes:
 - **DEEP-PSMA:** [doi:10.5281/zenodo.15281784](https://doi.org/10.5281/zenodo.15281784), CC BY-NC 4.0.
 - **Code:** MIT.
 - **Derived outputs, reports, figures and summary tables:** [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives 4.0 International; non-commercial sharing with attribution only, no derivative works).
+
+## Contributors & AI assistance
+
+- **Authors:** Sai Kiran Kumar Nalla (VeriTomix, Independent Research Project, Toulouse, France), Olivier Caselles (Oncopole Claudius Regaud / Université de Toulouse & Tachyons SAS).
+- **AI coding & review tools used during development:** Claude (Anthropic), Gemini / Antigravity (Google), and Mistral Vibe (Mistral AI).
