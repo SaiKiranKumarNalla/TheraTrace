@@ -167,6 +167,7 @@ Notes:
 | `docs/USAGE.md` | full usage guide |
 | `tests/` | unit tests on synthetic data |
 | `docs/` | result tables and summaries |
+| `docs/reports_html/` | 100 per-patient HTML pipeline reports (text/measurements/traces/verbatim VLM reports; images omitted per Data Availability policy) |
 
 ## Data and licences
 
