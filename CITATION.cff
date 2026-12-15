@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "TheraTrace: decision-level evaluation of AI segmentation and vision-language review for PSMA radioligand therapy selection"
+title: "TheraTrace: decision-level evaluation of zero-shot AI pipelines in dual-tracer PSMA and FDG PET"
 authors:
   - family-names: Nalla
     given-names: Sai Kiran Kumar
@@ -8,7 +8,7 @@ authors:
     given-names: Olivier
     orcid: "https://orcid.org/0000-0002-5404-5066"
 version: 1.0.0
-license: MIT
+license: CC-BY-NC-ND-4.0
 repository-code: "https://github.com/SaiKiranKumarNalla/TheraTrace"
 keywords:
   - PET/CT
