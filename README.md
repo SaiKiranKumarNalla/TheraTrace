@@ -4,7 +4,7 @@
 
 **Can an AI that outlines tumours well still pick the wrong patients for treatment?**
 
-![python](https://img.shields.io/badge/python-3.10%2B-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![licence](https://img.shields.io/badge/code-MIT-lightgrey)
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![code licence](https://img.shields.io/badge/code-MIT-lightgrey) ![outputs licence](https://img.shields.io/badge/outputs-CC%20BY--NC--ND%204.0-orange)
 
 ![Graphical abstract](docs/figures/graphical_abstract.png)
 
@@ -172,4 +172,5 @@ Notes:
 
 - **LesionTracer:** Rokuss et al., arXiv:2409.09478 ([Zenodo 14007247](https://zenodo.org/records/14007247)), CC BY 4.0.
 - **DEEP-PSMA:** [doi:10.5281/zenodo.15281784](https://doi.org/10.5281/zenodo.15281784), CC BY-NC 4.0.
-- **Code:** MIT. Summary tables follow the non-commercial terms of the source data.
+- **Code:** MIT.
+- **Derived outputs, reports, figures and summary tables:** [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (Attribution-NonCommercial-NoDerivatives 4.0 International; non-commercial sharing with attribution only, no derivative works).
