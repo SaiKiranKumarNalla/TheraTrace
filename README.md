@@ -6,6 +6,8 @@
 
 ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![licence](https://img.shields.io/badge/licence-CC%20BY--NC--ND%204.0-orange)
 
+**Preprint (PDF):** [docs/TheraTrace_preprint.pdf](docs/TheraTrace_preprint.pdf), not yet peer-reviewed.
+
 ![Graphical abstract](docs/figures/graphical_abstract.png)
 
 ## In short
